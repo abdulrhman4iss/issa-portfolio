@@ -107,8 +107,13 @@ html[lang=ar] .sec-head{letter-spacing:0;text-transform:none;font-size:1rem}
 .project:hover .arrow,.extra-link:hover .arrow,.btn:hover .arrow{transform:translate(2px,-2px)}
 [dir=rtl] .arrow{transform:scaleX(-1)}
 [dir=rtl] .project:hover .arrow,[dir=rtl] .extra-link:hover .arrow{transform:scaleX(-1) translate(2px,-2px)}
-.extra-link{display:inline-flex;gap:5px;margin:2px 16px 8px;font-size:.88rem;font-weight:600;color:var(--accent)}
+.extra-link{display:inline-flex;gap:5px;margin:0;padding:0 16px 14px;font-size:.88rem;font-weight:600;color:var(--accent)}
 .extra-link:hover{text-decoration:underline}
+/* Extra link lives inside its card, so no empty gap before the next project */
+.project-list li.has-extra{border-radius:14px;border:1px solid transparent;transition:background var(--t),border-color var(--t)}
+.project-list li.has-extra:hover{background:var(--glass);border-color:var(--glass-line);box-shadow:var(--glass-shine)}
+.project-list li.has-extra .project{padding-bottom:6px}
+.project-list li.has-extra .project:hover{background:transparent;border-color:transparent;box-shadow:none}
 .compact .project{padding:12px 16px}
 .compact .project p{margin-bottom:7px}
 .order-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding:18px;border-radius:16px;border:1px solid var(--glass-line);background:var(--glass);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));box-shadow:var(--glass-shine)}

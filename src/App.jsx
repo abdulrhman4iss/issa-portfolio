@@ -413,7 +413,7 @@ export default function App() {
             <h3 className="sec-head">{t.featuredH}</h3>
             <ul className="project-list">
               {t.featured.map((p) => (
-                <li key={p.name} className="reveal">
+                <li key={p.name} className={`reveal${p.extra ? ' has-extra' : ''}`}>
                   <a className="project" href={p.link} target="_blank" rel="noreferrer">
                     <h4>{p.name}<Arrow /></h4>
                     <p>{p.desc}</p>
