@@ -1,13 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="issa (aboodissa) — Software developer specializing in Laravel, Flutter and React. Management systems, practical mobile apps and modern web experiences." />
     <title>>_ issa — Laravel · Flutter · React Developer</title>
+    <script>
+      // Apply the saved theme/language before first paint so every element
+      // (navbar, background, text) starts in the same theme — no flash, no mix.
+      try {
+        var th = localStorage.getItem('issa-theme')
+        document.documentElement.dataset.theme = th === 'light' ? 'light' : 'dark'
+        if (localStorage.getItem('issa-lang') === 'ar') {
+          document.documentElement.lang = 'ar'
+          document.documentElement.dir = 'rtl'
+        }
+      } catch (e) { document.documentElement.dataset.theme = 'dark' }
+    </script>
+    <style>
+      /* Pre-CSS paint only; src/index.css takes over with the same variables. */
+      html{background:#000;color:#fff}
+      html[data-theme=light]{background:#fff;color:#000}
+      body{margin:0;background:inherit;color:inherit;font-family:system-ui,sans-serif}
+    </style>
   </head>
-  <body style="margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif">
-    <div id="root"><div style="min-height:100vh;display:grid;place-items:center;font-size:34px;font-weight:800;text-shadow:0 0 30px rgba(255,255,255,.55)">&gt;_ issa<span style="font-size:14px;font-weight:400;opacity:.75;color:#bdbdbd">Loading…</span></div></div>
+  <body>
+    <div id="root"><div style="min-height:100vh;display:grid;place-items:center;font-size:34px;font-weight:800;text-shadow:0 0 30px">&gt;_ issa<span style="font-size:14px;font-weight:400;opacity:.75">Loading…</span></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

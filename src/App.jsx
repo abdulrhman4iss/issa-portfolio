@@ -151,8 +151,8 @@ function OrderForm({ t }) {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('issa-theme') || 'dark')
-  const [lang, setLang] = useState(() => localStorage.getItem('issa-lang') || 'en')
+  const [theme, setTheme] = useState(() => (localStorage.getItem('issa-theme') === 'light' ? 'light' : 'dark'))
+  const [lang, setLang] = useState(() => (localStorage.getItem('issa-lang') === 'ar' ? 'ar' : 'en'))
   const [repos, setRepos] = useState(null)
   const [live, setLive] = useState(false)
   const [active, setActive] = useState('about')
