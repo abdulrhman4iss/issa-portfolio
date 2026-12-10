@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 
 const GITHUB = 'https://github.com/abdulrhman4iss'
 const WHATSAPP_NUMBER = '967773360830'
@@ -62,6 +63,47 @@ function useReveal() {
   }, [])
 }
 
+const fadeUp = { hidden: { opacity: 0, y: 28 }, show: (i=0) => ({ opacity: 1, y: 0, transition: { duration: .65, delay: i * .08, ease: [0.22, 1, 0.36, 1] } }) }
+const viewport = { once: true, amount: 0.18 }
+
+const fallbackProfile = {
+  avatar_url: 'https://github.com/abdulrhman4iss.png',
+  name: 'aboodissa', login: 'abdulrhman4iss',
+  bio: 'Software developer | Laravel · Flutter · React | Building management systems & practical apps',
+  public_repos: '—', followers: '—', following: '—',
+}
+
+function GitHubProfile() {
+  const [profile, setProfile] = useState(fallbackProfile)
+  const [liveProfile, setLiveProfile] = useState(false)
+  useEffect(() => {
+    fetch('https://api.github.com/users/abdulrhman4iss', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+      .then((d) => { setProfile({ ...fallbackProfile, ...d }); setLiveProfile(true) })
+      .catch(() => {})
+  }, [])
+  const stats = [
+    [profile.public_repos, 'Public repos'], [profile.followers, 'Followers'], [profile.following, 'Following'],
+  ]
+  return (
+    <motion.div className="glass card profile-card" variants={fadeUp} initial="hidden" whileInView="show" viewport={viewport} whileHover={{ y: -4 }}>
+      <img className="avatar" src={profile.avatar_url} alt="issa GitHub profile" />
+      <div className="profile-main">
+        <p className="tag">GitHub profile {liveProfile && <span className="live">● live</span>}</p>
+        <h3>{profile.name || 'aboodissa'} <span className="muted">@{profile.login}</span></h3>
+        <p>{profile.bio || fallbackProfile.bio}</p>
+        <div className="profile-stats">
+          {stats.map(([n, label]) => <div key={label}><strong>{n}</strong><span>{label}</span></div>)}
+        </div>
+        <div className="card-links">
+          <a className="btn small primary" href={GITHUB} target="_blank" rel="noreferrer">GitHub page</a>
+          <a className="btn small" href={`${GITHUB}/abdulrhman4iss`} target="_blank" rel="noreferrer">Profile README</a>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
 function OrderForm() {
   const [form, setForm] = useState({ name: '', type: 'Website', budget: '', details: '' })
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
@@ -113,9 +155,11 @@ function OrderForm() {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem('issa-theme') || 'dark')
   const [repos, setRepos] = useState(null)
   const [live, setLive] = useState(false)
   useReveal()
+  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('issa-theme', theme) }, [theme])
 
   useEffect(() => {
     fetch('https://api.github.com/users/abdulrhman4iss/repos?sort=updated&per_page=100', {
@@ -138,34 +182,38 @@ export default function App() {
       <header className="nav glass">
         <a className="logo" href="#top">&gt;_ issa</a>
         <nav>
+          <a href="#profile">Profile</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#order">Order</a>
           <a href="#contact">Contact</a>
         </nav>
+        <button className="btn small theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle theme">{theme === 'dark' ? '☀ Light' : '🌙 Dark'}</button>
         <a className="btn small" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
       </header>
 
       <main id="top">
         <section className="hero">
-          <p className="hero-kicker reveal">Software Developer · Laravel · Flutter · React</p>
-          <h1 className="reveal"><span className="prompt">&gt;_</span> issa</h1>
-          <p className="hero-sub reveal">
+          <motion.p className="hero-kicker" variants={fadeUp} custom={0} initial="hidden" animate="show">Software Developer · Laravel · Flutter · React</motion.p>
+          <motion.h1 variants={fadeUp} custom={1} initial="hidden" animate="show"><span className="prompt">&gt;_</span> issa</motion.h1>
+          <motion.p className="hero-sub" variants={fadeUp} custom={2} initial="hidden" animate="show">
             I build management systems, practical mobile apps and modern web experiences —
             polished, fast and made for real people. <span className="ar">أبني أنظمة وتطبيقات عملية بتصميم جميل.</span>
-          </p>
-          <div className="hero-cta reveal">
+          </motion.p>
+          <motion.div className="hero-cta" variants={fadeUp} custom={3} initial="hidden" animate="show">
             <a className="btn primary" href="#projects">See my work</a>
             <a className="btn wa" href={waLink('Hello issa 👋 I saw your portfolio and I would like to discuss a project.')} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
             <a className="btn" href="#order">Order a project</a>
-          </div>
-          <div className="hero-stats glass reveal">
+          </motion.div>
+          <motion.div className="hero-stats glass" variants={fadeUp} custom={4} initial="hidden" animate="show">
             <div><strong>Laravel</strong><span>Systems & APIs</span></div>
             <div><strong>Flutter</strong><span>Android apps</span></div>
             <div><strong>React</strong><span>Modern web UI</span></div>
-          </div>
+          </motion.div>
         </section>
+
+        <section id="profile" className="section"><motion.h2 variants={fadeUp} initial="hidden" whileInView="show" viewport={viewport}>My GitHub profile</motion.h2><GitHubProfile /></section>
 
         <section id="about" className="section">
           <h2 className="reveal">About me</h2>
@@ -191,11 +239,11 @@ export default function App() {
         <section id="skills" className="section">
           <h2 className="reveal">Skills</h2>
           <div className="grid skills-grid">
-            {skills.map((s) => (
-              <div className="glass card reveal" key={s.group}>
+            {skills.map((s, i) => (
+              <motion.div className="glass card" key={s.group} variants={fadeUp} custom={i} initial="hidden" whileInView="show" viewport={viewport} whileHover={{ y: -6, scale: 1.015 }}>
                 <h3>{s.group}</h3>
                 <div className="chips">{s.items.map((i) => <span className="chip" key={i}>{i}</span>)}</div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
@@ -203,8 +251,8 @@ export default function App() {
         <section id="projects" className="section">
           <h2 className="reveal">Featured projects</h2>
           <div className="grid">
-            {featured.map((p) => (
-              <article className="glass card project reveal" key={p.name}>
+            {featured.map((p, i) => (
+              <motion.article className="glass card project" key={p.name} variants={fadeUp} custom={i} initial="hidden" whileInView="show" viewport={viewport} whileHover={{ y: -7, scale: 1.015 }}>
                 <p className="tag">{p.tag}</p>
                 <h3>{p.name}</h3>
                 <p>{p.desc}</p>
@@ -213,7 +261,7 @@ export default function App() {
                   <a className="btn small primary" href={p.link} target="_blank" rel="noreferrer">{p.cta}</a>
                   {p.extra && <a className="btn small" href={p.extra.link} target="_blank" rel="noreferrer">{p.extra.label}</a>}
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </section>
@@ -224,8 +272,8 @@ export default function App() {
             <p className="muted reveal">Loading projects from GitHub…</p>
           ) : (
             <div className="grid repos">
-              {repos.map((r) => (
-                <a className="glass card repo reveal in" key={r.id} href={r.html_url} target="_blank" rel="noreferrer">
+              {repos.map((r, i) => (
+                <motion.a className="glass card repo" key={r.id} href={r.html_url} target="_blank" rel="noreferrer" variants={fadeUp} custom={i % 6} initial="hidden" whileInView="show" viewport={viewport} whileHover={{ y: -6, scale: 1.015 }}>
                   <h3>{r.name}</h3>
                   <p>{r.description || 'No description yet.'}</p>
                   <p className="repo-meta">
@@ -233,7 +281,7 @@ export default function App() {
                     <span>★ {r.stargazers_count}</span>
                     <span>⑂ {r.forks_count}</span>
                   </p>
-                </a>
+                </motion.a>
               ))}
             </div>
           )}
