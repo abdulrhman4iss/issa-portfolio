@@ -11,8 +11,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   --spot:rgba(255,255,255,.10);--logo-glow:rgba(255,255,255,.45);--logo-halo:rgba(255,255,255,.20);--bar:rgba(0,0,0,.72);
   --glass:rgba(255,255,255,.08);--glass-hover:rgba(255,255,255,.16);--glass-line:rgba(255,255,255,.35);--glass-shine:inset 0 1px 0 rgba(255,255,255,.25),0 0 22px rgba(255,255,255,.12);
   /* WhatsApp: official green, white icon */
-  --wa-bg:#25d366;--wa-fg:#fff;--wa-line:#25d366;
-  --wa-hover-bg:#1eb85a;--wa-hover-fg:#fff;--wa-shadow:0 4px 24px rgba(37,211,102,.40);
+  --wa-bg:#ffffff;--wa-fg:#fff;--wa-line:#ffffff;
+  --wa-hover-bg:#f0f0f0;--wa-hover-fg:#fff;--wa-shadow:0 4px 24px rgba(255,255,255,.40);
 }
 [data-theme=light]{
   color-scheme:light;
@@ -22,8 +22,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   --spot:rgba(0,0,0,.06);--logo-glow:rgba(0,0,0,.18);--logo-halo:rgba(0,0,0,.08);--bar:rgba(255,255,255,.78);
   --glass:rgba(255,255,255,.65);--glass-hover:rgba(245,245,245,.85);--glass-line:rgba(0,0,0,.25);--glass-shine:inset 0 1px 0 rgba(255,255,255,.95),0 0 22px rgba(0,0,0,.08);
   /* WhatsApp: official green, white icon */
-  --wa-bg:#25d366;--wa-fg:#fff;--wa-line:#25d366;
-  --wa-hover-bg:#1eb85a;--wa-hover-fg:#fff;--wa-shadow:0 4px 24px rgba(37,211,102,.40);
+  --wa-bg:#ffffff;--wa-fg:#fff;--wa-line:#ffffff;
+  --wa-hover-bg:#f0f0f0;--wa-hover-fg:#fff;--wa-shadow:0 4px 24px rgba(255,255,255,.40);
 }
 html{scroll-behavior:smooth;background:var(--bg);color:var(--text)}
 body{margin:0;background:radial-gradient(900px 500px at 15% 0,var(--bg2),transparent),var(--bg);color:var(--text);
