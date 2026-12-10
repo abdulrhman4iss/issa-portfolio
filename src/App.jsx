@@ -243,8 +243,8 @@ export default function App() {
             </nav>
           </div>
           <div className="side-bottom">
-            <a className="social" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GhIcon /></a>
-            <a className="social wa-social" href={waLink(t.waHello)} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WaIcon size={22} /></a>
+            <a className="social gh-social" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GhIcon size={28} /></a>
+            <a className="social wa-social" href={waLink(t.waHello)} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WaIcon size={24} /></a>
             <a className="btn small outline" href={GITHUB} target="_blank" rel="noreferrer">{t.ghPage}<Arrow /></a>
           </div>
         </aside>
@@ -311,7 +311,7 @@ export default function App() {
             <p className="prose reveal">{t.contactP}</p>
             <div className="card-links reveal">
               <a className="btn wa" href={waLink(t.waHello)} target="_blank" rel="noreferrer"><WaIcon size={19} />{t.waMe}</a>
-              <a className="btn outline" href={GITHUB} target="_blank" rel="noreferrer" dir="ltr"><GhIcon size={18} />github.com/abdulrhman4iss</a>
+              <a className="btn outline" href={GITHUB} target="_blank" rel="noreferrer" dir="ltr"><GhIcon size={21} />github.com/abdulrhman4iss</a>
             </div>
           </section>
 
