@@ -6,7 +6,7 @@ const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICompo
 
 const T = {
   en: {
-    dir: 'ltr', nav: ['Profile', 'About', 'Skills', 'Projects', 'Order', 'Contact'],
+    dir: 'ltr', nav: ['About', 'Skills', 'Projects', 'Order', 'Contact'],
     kicker: 'Software Developer · Laravel · Flutter · React',
     roles: ['I build management systems.', 'I build Flutter apps people love.', 'I craft modern React interfaces.', 'I turn ideas into real products.'],
     heroSub: 'Polished, fast and made for real people — systems, mobile apps and web experiences with a glassy modern touch.',
@@ -47,7 +47,7 @@ const T = {
     ],
   },
   ar: {
-    dir: 'rtl', nav: ['البروفايل', 'عني', 'مهاراتي', 'مشاريعي', 'اطلب مشروعك', 'تواصل'],
+    dir: 'rtl', nav: ['عني', 'مهاراتي', 'مشاريعي', 'اطلب مشروعك', 'تواصل'],
     kicker: 'مطوّر برمجيات · Laravel · Flutter · React',
     roles: ['أبني أنظمة إدارة احترافية.', 'أبني تطبيقات Flutter يحبها الناس.', 'أصمّم واجهات React عصرية.', 'أحوّل الأفكار إلى منتجات حقيقية.'],
     heroSub: 'أعمال مصقولة وسريعة ومصنوعة لناس حقيقيين — أنظمة وتطبيقات جوال ومواقع بلمسة زجاجية عصرية.',
@@ -121,6 +121,50 @@ const fallbackProfile = {
   name: 'aboodissa', login: 'abdulrhman4iss', bio: '',
 }
 
+
+function Particles() {
+  useEffect(() => {
+    const cv = document.getElementById('stars'); if (!cv) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const ctx = cv.getContext('2d'); let w, h, raf, pts = []
+    const resize = () => { w = cv.width = innerWidth; h = cv.height = innerHeight
+      const n = Math.min(90, Math.floor(w * h / 22000))
+      pts = Array.from({length:n}, () => ({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,a:Math.random()*.5+.15})) }
+    resize(); addEventListener('resize', resize)
+    const tick = () => { ctx.clearRect(0,0,w,h)
+      for (const q of pts) { q.x+=q.vx; q.y+=q.vy; if(q.x<0||q.x>w)q.vx*=-1; if(q.y<0||q.y>h)q.vy*=-1
+        ctx.beginPath(); ctx.arc(q.x,q.y,q.r,0,7); ctx.fillStyle=`rgba(127,178,229,${q.a})`; ctx.shadowColor='rgba(127,178,229,.8)'; ctx.shadowBlur=6; ctx.fill() }
+      raf=requestAnimationFrame(tick) }
+    tick(); return () => { cancelAnimationFrame(raf); removeEventListener('resize', resize) }
+  }, [])
+  return <canvas id="stars" aria-hidden="true" />
+}
+
+function useFx() {
+  useEffect(() => {
+    const glow = document.getElementById('cursor-glow'); const bar = document.getElementById('progress')
+    let raf = 0
+    const move = (e) => { if (!glow || e.pointerType === 'touch') return
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { glow.style.transform = `translate(${e.clientX-260}px,${e.clientY-260}px)`; glow.style.opacity = 1 }) }
+    const scroll = () => { if (bar) { const d = document.documentElement; bar.style.transform = `scaleX(${d.scrollTop / Math.max(1, d.scrollHeight - innerHeight)})` } }
+    addEventListener('pointermove', move, {passive:true}); addEventListener('scroll', scroll, {passive:true}); scroll()
+    const tilt = (e) => { const c = e.currentTarget, r = c.getBoundingClientRect()
+      const x = (e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5
+      c.style.transform = `perspective(900px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-2px)`
+      c.style.setProperty('--mx', `${(x+.5)*100}%`); c.style.setProperty('--my', `${(y+.5)*100}%`) }
+    const untilt = (e) => { e.currentTarget.style.transform = '' }
+    const mag = (e) => { const c=e.currentTarget,r=c.getBoundingClientRect()
+      c.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)` }
+    const unmag = (e) => { e.currentTarget.style.transform='' }
+    const cards=[...document.querySelectorAll('.tilt')], btns=[...document.querySelectorAll('.magnetic')]
+    cards.forEach(c=>{c.addEventListener('pointermove',tilt);c.addEventListener('pointerleave',untilt)})
+    btns.forEach(c=>{c.addEventListener('pointermove',mag);c.addEventListener('pointerleave',unmag)})
+    return () => { removeEventListener('pointermove',move); removeEventListener('scroll',scroll)
+      cards.forEach(c=>{c.removeEventListener('pointermove',tilt);c.removeEventListener('pointerleave',untilt)})
+      btns.forEach(c=>{c.removeEventListener('pointermove',mag);c.removeEventListener('pointerleave',unmag)}) }
+  })
+}
+
 function GitHubProfile({ t }) {
   const [profile, setProfile] = useState(fallbackProfile)
   const [liveProfile, setLiveProfile] = useState(false)
@@ -131,7 +175,7 @@ function GitHubProfile({ t }) {
       .catch(() => {})
   }, [])
   return (
-    <div className="glass card profile-card reveal">
+    <div className="glass card profile-card reveal tilt">
       <div className="avatar-wrap"><img className="avatar" src={profile.avatar_url} alt="issa GitHub" /></div>
       <div className="profile-main">
         <h3 dir="ltr">{profile.name || 'aboodissa'} <span className="muted">@{profile.login}</span></h3>
@@ -173,8 +217,13 @@ export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem('issa-lang') || 'en')
   const [repos, setRepos] = useState(null)
   const [live, setLive] = useState(false)
+  const [active, setActive] = useState('')
+  const [role, setRole] = useState(0)
+  useFx()
   const t = T[lang]
   useReveal(repos)
+  useEffect(() => { const id=setInterval(()=>setRole(r=>(r+1)%4),3400); return ()=>clearInterval(id) },[])
+  useEffect(() => { const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-38% 0px -55% 0px'}); ['about','skills','projects','order','contact'].forEach(id=>{const el=document.getElementById(id); if(el)io.observe(el)}); return ()=>io.disconnect() },[])
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('issa-theme', theme) }, [theme])
   useEffect(() => {
     document.documentElement.lang = lang
@@ -195,19 +244,20 @@ export default function App() {
       .catch(() => setRepos(fallbackRepos))
   }, [])
 
-  const navIds = ['profile', 'about', 'skills', 'projects', 'order', 'contact']
+  const navIds = ['about', 'skills', 'projects', 'order', 'contact']
 
   return (
     <>
       <div className="bg" aria-hidden="true">
         <span className="orb o1" /><span className="orb o2" /><span className="orb o3" />
-        <span className="grid-overlay" />
+        <span className="grid-overlay" /><Particles />
       </div>
 
+      <div id="progress" aria-hidden="true" /><div id="cursor-glow" aria-hidden="true" />
       <header className="nav glass" dir="ltr">
         <a className="logo" href="#top">&gt;_ issa</a>
         <nav>
-          {t.nav.map((label, i) => <a key={navIds[i]} href={`#${navIds[i]}`}>{label}</a>)}
+          {t.nav.map((label, i) => <a key={navIds[i]} className={active===navIds[i]?'active':''} href={`#${navIds[i]}`}>{label}</a>)}
         </nav>
         <div className="nav-controls">
           <div className="lang-switch" role="group" aria-label="Language">
@@ -227,17 +277,19 @@ export default function App() {
           <h1 className="hero-anim" dir="ltr" style={{ animationDelay: '.08s' }}>
             <span className="prompt">&gt;_</span> <span className="grad">issa</span>
           </h1>
-          <p className="typing hero-anim" style={{ animationDelay: '.16s' }}>{t.roles[0]}</p>
+          <p key={role} className="typing role-fade">{t.roles[role]}</p>
           <p className="hero-sub hero-anim" style={{ animationDelay: '.24s' }}>{t.heroSub}</p>
           <div className="hero-cta hero-anim" style={{ animationDelay: '.32s' }}>
-            <a className="btn primary big" href="#projects">{t.seeWork}</a>
-            <a className="btn wa big" href={waLink(t.waHello)} target="_blank" rel="noreferrer">{t.chatWa}</a>
-            <a className="btn big" href="#order">{t.orderBtn}</a>
+            <a className="btn primary big magnetic" href="#projects">{t.seeWork}</a>
+            <a className="btn wa big magnetic" href={waLink(t.waHello)} target="_blank" rel="noreferrer">{t.chatWa}</a>
+            <a className="btn big magnetic" href="#order">{t.orderBtn}</a>
           </div>
           <div className="hero-stats glass hero-anim" style={{ animationDelay: '.4s' }}>
             {t.heroStats.map(([a, b]) => <div key={a}><strong dir="ltr">{a}</strong><span>{b}</span></div>)}
           </div>
         </section>
+
+        <div className="marquee" dir="ltr" aria-hidden="true"><div className="marquee-track">{[...skillItems.flat(),...skillItems.flat()].map((x,i)=><span key={i}>{x}<i>✦</i></span>)}</div></div>
 
         <section id="profile" className="section"><h2 className="reveal">{t.profileH}</h2><GitHubProfile t={t} /></section>
 
@@ -250,7 +302,7 @@ export default function App() {
           <h2 className="reveal">{t.skillsH}</h2>
           <div className="grid skills-grid">
             {skillItems.map((items, i) => (
-              <div className="glass card reveal" key={i} style={{ transitionDelay: `${i * 0.08}s` }}>
+              <div className="glass card reveal tilt" key={i} style={{ transitionDelay: `${i * 0.08}s` }}>
                 <h3>{t.skillGroups[i]}</h3>
                 <div className="chips">{items.map((x) => <span className="chip" key={x} dir="ltr">{x}</span>)}</div>
               </div>
@@ -262,7 +314,7 @@ export default function App() {
           <h2 className="reveal">{t.featuredH}</h2>
           <div className="grid">
             {t.featured.map((p, i) => (
-              <article className="glass card project reveal" key={p.name} style={{ transitionDelay: `${i * 0.08}s` }}>
+              <article className="glass card project reveal tilt" key={p.name} style={{ transitionDelay: `${i * 0.08}s` }}>
                 <p className="tag" dir="ltr">{p.tag}</p>
                 <h3>{p.name}</h3>
                 <p>{p.desc}</p>
@@ -281,7 +333,7 @@ export default function App() {
           {!repos ? <p className="muted reveal">{t.loading}</p> : (
             <div className="grid repos">
               {repos.map((r, i) => (
-                <a className="glass card repo reveal" key={r.id} href={r.html_url} target="_blank" rel="noreferrer" style={{ transitionDelay: `${(i % 6) * 0.06}s` }}>
+                <a className="glass card repo reveal tilt" key={r.id} href={r.html_url} target="_blank" rel="noreferrer" style={{ transitionDelay: `${(i % 6) * 0.06}s` }}>
                   <h3 dir="ltr">{r.name}</h3>
                   <p>{r.description || t.noDesc}</p>
                   <p className="repo-meta">

@@ -250,3 +250,44 @@ footer {
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ===== Living layer: particles, cursor glow, progress ===== */
+#stars{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+:root[data-theme="light"] #stars{opacity:.28}
+#cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .5s;background:radial-gradient(circle,var(--glow) 0%,transparent 62%);mix-blend-mode:screen}
+:root[data-theme="light"] #cursor-glow{mix-blend-mode:multiply}
+#progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,transparent,var(--blue),transparent);box-shadow:0 0 10px var(--glow)}
+header,main,footer{position:relative;z-index:2}
+
+/* Nav pills + scrollspy */
+.nav nav{gap:4px}
+.nav nav a{padding:8px 14px;border-radius:999px;border:1px solid transparent;transition:all .3s}
+.nav nav a:hover{border-color:var(--border-soft);background:var(--chip)}
+.nav nav a.active{color:var(--text);border-color:var(--border);background:var(--chip);box-shadow:0 0 16px -8px var(--glow),inset 0 0 12px -8px var(--glow);text-shadow:0 0 10px var(--glow)}
+
+/* Role crossfade */
+@keyframes roleIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.role-fade{animation:roleIn .8s ease both}
+
+/* Skills marquee */
+.marquee{overflow:hidden;padding:18px 0 6px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marq 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:.86rem;color:var(--muted);white-space:nowrap;text-shadow:0 0 10px var(--glow)}
+.marquee-track i{color:var(--blue);font-style:normal;font-size:.7rem;opacity:.7}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Tilt spotlight */
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 55%)}
+.tilt:hover::after{opacity:.55}
+.magnetic{transition:transform .25s ease,box-shadow .25s,border-color .25s}
+
+/* Mobile: nav buttons stay visible in their own row */
+@media (max-width:860px){
+  .nav{flex-wrap:wrap;row-gap:8px;border-radius:26px}
+  .nav nav{display:flex;order:3;width:100%;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;margin-left:0}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav nav a{font-size:.9rem;padding:7px 12px}
+}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.role-fade{animation:none}#cursor-glow{display:none}}
