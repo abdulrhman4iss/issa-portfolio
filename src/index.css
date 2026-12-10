@@ -8,22 +8,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   --bg:#000;--bg2:#111;--text:#e8e8e8;--head:#fff;--muted:#c9c9c9;
   --accent:#fff;--on-accent:#000;--accent-soft:rgba(255,255,255,.12);--line:rgba(255,255,255,.55);
   --card-hover:rgba(255,255,255,.07);--input:#0a0a0a;--input-line:rgba(255,255,255,.45);
-  --spot:rgba(96,165,250,.13);--logo-glow:rgba(59,130,246,.55);--logo-halo:rgba(96,165,250,.28);--bar:rgba(0,0,0,.72);
-  --glass:rgba(96,165,250,.17);--glass-hover:rgba(96,165,250,.27);--glass-line:rgba(147,197,253,.48);--glass-shine:inset 0 1px 0 rgba(191,219,254,.32),0 0 26px rgba(59,130,246,.28);
-  /* WhatsApp: black glass, white line + icon */
-  --wa-bg:rgba(8,20,40,.72);--wa-fg:#fff;--wa-line:rgba(255,255,255,.85);
-  --wa-hover-bg:#fff;--wa-hover-fg:#000;--wa-shadow:0 4px 24px rgba(59,130,246,.42);
+  --spot:rgba(255,255,255,.10);--logo-glow:rgba(255,255,255,.45);--logo-halo:rgba(255,255,255,.20);--bar:rgba(0,0,0,.72);
+  --glass:rgba(255,255,255,.08);--glass-hover:rgba(255,255,255,.16);--glass-line:rgba(255,255,255,.35);--glass-shine:inset 0 1px 0 rgba(255,255,255,.25),0 0 22px rgba(255,255,255,.12);
+  /* WhatsApp: official green, white icon */
+  --wa-bg:#25d366;--wa-fg:#fff;--wa-line:#25d366;
+  --wa-hover-bg:#1eb85a;--wa-hover-fg:#fff;--wa-shadow:0 4px 24px rgba(37,211,102,.40);
 }
 [data-theme=light]{
   color-scheme:light;
   --bg:#fff;--bg2:#fff;--text:#111;--head:#000;--muted:#2b2b2b;
   --accent:#000;--on-accent:#fff;--accent-soft:rgba(0,0,0,.08);--line:rgba(0,0,0,.6);
-  --card-hover:#f0f7ff;--input:#fff;--input-line:rgba(0,0,0,.65);
-  --spot:rgba(147,197,253,.24);--logo-glow:rgba(59,130,246,.45);--logo-halo:rgba(147,197,253,.55);--bar:rgba(255,255,255,.78);
-  --glass:rgba(191,219,254,.72);--glass-hover:rgba(147,197,253,.78);--glass-line:rgba(59,130,246,.52);--glass-shine:inset 0 1px 0 rgba(255,255,255,.95),0 0 26px rgba(96,165,250,.42);
-  /* WhatsApp inverted: solid black, white icon inside */
-  --wa-bg:#000;--wa-fg:#fff;--wa-line:#000;
-  --wa-hover-bg:#fff;--wa-hover-fg:#000;--wa-shadow:0 4px 24px rgba(59,130,246,.42);
+  --card-hover:#f5f5f5;--input:#fff;--input-line:rgba(0,0,0,.65);
+  --spot:rgba(0,0,0,.06);--logo-glow:rgba(0,0,0,.18);--logo-halo:rgba(0,0,0,.08);--bar:rgba(255,255,255,.78);
+  --glass:rgba(255,255,255,.65);--glass-hover:rgba(245,245,245,.85);--glass-line:rgba(0,0,0,.25);--glass-shine:inset 0 1px 0 rgba(255,255,255,.95),0 0 22px rgba(0,0,0,.08);
+  /* WhatsApp: official green, white icon */
+  --wa-bg:#25d366;--wa-fg:#fff;--wa-line:#25d366;
+  --wa-hover-bg:#1eb85a;--wa-hover-fg:#fff;--wa-shadow:0 4px 24px rgba(37,211,102,.40);
 }
 html{scroll-behavior:smooth;background:var(--bg);color:var(--text)}
 body{margin:0;background:radial-gradient(900px 500px at 15% 0,var(--bg2),transparent),var(--bg);color:var(--text);
@@ -197,7 +197,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:36px 
 .copy-input:focus{outline:1px solid var(--line);outline-offset:1px}
 #projects .project .note{margin:10px 0 0}
 
-/* Clearer blue halo behind logo + avatar */
+/* Soft white halo behind logo + avatar */
 .tilt-zone{position:relative}
 .tilt-zone::before{content:"";position:absolute;inset:-26px -34px;border-radius:50%;pointer-events:none;z-index:-1;
   background:radial-gradient(closest-side,var(--logo-halo),transparent 72%);filter:blur(6px)}
