@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
 
 const GITHUB = 'https://github.com/abdulrhman4iss'
 const WHATSAPP_NUMBER = '967773360830'
@@ -51,20 +50,19 @@ const skills = [
   { group: 'Tools', items: ['Git & GitHub', 'GitHub Actions', 'GitHub Pages', 'QR systems', 'PDF generation'] },
 ]
 
-function useReveal() {
+function useReveal(dep) {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
+    const els = document.querySelectorAll('.reveal:not(.in)')
+    if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return }
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('in')),
-      { threshold: 0.12 }
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); setTimeout(() => { e.target.style.transitionDelay = '0s' }, 800) } }),
+      { threshold: 0.1 }
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [dep])
 }
 
-const fadeUp = { hidden: { opacity: 0, y: 28 }, show: (i=0) => ({ opacity: 1, y: 0, transition: { duration: .65, delay: i * .08, ease: [0.22, 1, 0.36, 1] } }) }
-const viewport = { once: true, amount: 0.18 }
 
 const fallbackProfile = {
   avatar_url: 'https://github.com/abdulrhman4iss.png',
@@ -86,7 +84,7 @@ function GitHubProfile() {
     [profile.public_repos, 'Public repos'], [profile.followers, 'Followers'], [profile.following, 'Following'],
   ]
   return (
-    <motion.div className="glass card profile-card" variants={fadeUp} initial="hidden" whileInView="show" viewport={viewport} whileHover={{ y: -4 }}>
+    <div className="glass card profile-card reveal">
       <img className="avatar" src={profile.avatar_url} alt="issa GitHub profile" />
       <div className="profile-main">
         <p className="tag">GitHub profile {liveProfile && <span className="live">● live</span>}</p>
@@ -100,7 +98,7 @@ function GitHubProfile() {
           <a className="btn small" href={`${GITHUB}/abdulrhman4iss`} target="_blank" rel="noreferrer">Profile README</a>
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -158,7 +156,7 @@ export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('issa-theme') || 'dark')
   const [repos, setRepos] = useState(null)
   const [live, setLive] = useState(false)
-  useReveal()
+  useReveal(repos)
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('issa-theme', theme) }, [theme])
 
   useEffect(() => {
@@ -195,25 +193,25 @@ export default function App() {
 
       <main id="top">
         <section className="hero">
-          <motion.p className="hero-kicker" variants={fadeUp} custom={0} initial="hidden" animate="show">Software Developer · Laravel · Flutter · React</motion.p>
-          <motion.h1 variants={fadeUp} custom={1} initial="hidden" animate="show"><span className="prompt">&gt;_</span> issa</motion.h1>
-          <motion.p className="hero-sub" variants={fadeUp} custom={2} initial="hidden" animate="show">
+          <p className="hero-kicker hero-anim">Software Developer · Laravel · Flutter · React</p>
+          <h1 className="hero-anim" style={{ animationDelay: '.08s' }}><span className="prompt">&gt;_</span> issa</h1>
+          <p className="hero-sub hero-anim" style={{ animationDelay: '.16s' }}>
             I build management systems, practical mobile apps and modern web experiences —
             polished, fast and made for real people. <span className="ar">أبني أنظمة وتطبيقات عملية بتصميم جميل.</span>
-          </motion.p>
-          <motion.div className="hero-cta" variants={fadeUp} custom={3} initial="hidden" animate="show">
+          </p>
+          <div className="hero-cta hero-anim" style={{ animationDelay: '.24s' }}>
             <a className="btn primary" href="#projects">See my work</a>
             <a className="btn wa" href={waLink('Hello issa 👋 I saw your portfolio and I would like to discuss a project.')} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
             <a className="btn" href="#order">Order a project</a>
-          </motion.div>
-          <motion.div className="hero-stats glass" variants={fadeUp} custom={4} initial="hidden" animate="show">
+          </div>
+          <div className="hero-stats glass hero-anim" style={{ animationDelay: '.32s' }}>
             <div><strong>Laravel</strong><span>Systems & APIs</span></div>
             <div><strong>Flutter</strong><span>Android apps</span></div>
             <div><strong>React</strong><span>Modern web UI</span></div>
-          </motion.div>
+          </div>
         </section>
 
-        <section id="profile" className="section"><motion.h2 variants={fadeUp} initial="hidden" whileInView="show" viewport={viewport}>My GitHub profile</motion.h2><GitHubProfile /></section>
+        <section id="profile" className="section"><h2 className="reveal">My GitHub profile</h2><GitHubProfile /></section>
 
         <section id="about" className="section">
           <h2 className="reveal">About me</h2>
@@ -240,10 +238,10 @@ export default function App() {
           <h2 className="reveal">Skills</h2>
           <div className="grid skills-grid">
             {skills.map((s, i) => (
-              <motion.div className="glass card" key={s.group} variants={fadeUp} custom={i} initial="hidden" whileInView="show" viewport={viewport} whileHover={{ y: -6, scale: 1.015 }}>
+              <div className="glass card reveal" key={s.group} style={{ transitionDelay: `${i * 0.08}s` }}>
                 <h3>{s.group}</h3>
                 <div className="chips">{s.items.map((i) => <span className="chip" key={i}>{i}</span>)}</div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
@@ -252,7 +250,7 @@ export default function App() {
           <h2 className="reveal">Featured projects</h2>
           <div className="grid">
             {featured.map((p, i) => (
-              <motion.article className="glass card project" key={p.name} variants={fadeUp} custom={i} initial="hidden" whileInView="show" viewport={viewport} whileHover={{ y: -7, scale: 1.015 }}>
+              <article className="glass card project reveal" key={p.name} style={{ transitionDelay: `${i * 0.08}s` }}>
                 <p className="tag">{p.tag}</p>
                 <h3>{p.name}</h3>
                 <p>{p.desc}</p>
@@ -261,7 +259,7 @@ export default function App() {
                   <a className="btn small primary" href={p.link} target="_blank" rel="noreferrer">{p.cta}</a>
                   {p.extra && <a className="btn small" href={p.extra.link} target="_blank" rel="noreferrer">{p.extra.label}</a>}
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </section>
@@ -273,7 +271,7 @@ export default function App() {
           ) : (
             <div className="grid repos">
               {repos.map((r, i) => (
-                <motion.a className="glass card repo" key={r.id} href={r.html_url} target="_blank" rel="noreferrer" variants={fadeUp} custom={i % 6} initial="hidden" whileInView="show" viewport={viewport} whileHover={{ y: -6, scale: 1.015 }}>
+                <a className="glass card repo reveal" key={r.id} href={r.html_url} target="_blank" rel="noreferrer" style={{ transitionDelay: `${(i % 6) * 0.06}s` }}>
                   <h3>{r.name}</h3>
                   <p>{r.description || 'No description yet.'}</p>
                   <p className="repo-meta">
@@ -281,7 +279,7 @@ export default function App() {
                     <span>★ {r.stargazers_count}</span>
                     <span>⑂ {r.forks_count}</span>
                   </p>
-                </motion.a>
+                </a>
               ))}
             </div>
           )}

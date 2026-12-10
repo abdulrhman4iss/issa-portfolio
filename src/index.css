@@ -12,7 +12,7 @@ a { color: var(--accent); text-decoration: none; }
 .ar { direction: rtl; unicode-bidi: embed; }
 
 .bg { position: fixed; inset: 0; z-index: -1; background: linear-gradient(135deg, #070a14, #101736 45%, #1c0f2e); overflow: hidden; }
-.orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; animation: drift 18s ease-in-out infinite alternate; }
+.orb { position: absolute; border-radius: 50%; filter: blur(50px); opacity: .55; animation: drift 18s ease-in-out infinite alternate; }
 .o1 { width: 480px; height: 480px; background: #ff7a45; top: -160px; inset-inline-start: -120px; }
 .o2 { width: 420px; height: 420px; background: #4f6bff; bottom: -140px; inset-inline-end: -100px; animation-delay: -6s; }
 .o3 { width: 300px; height: 300px; background: #b04fff; top: 45%; inset-inline-start: 55%; animation-delay: -12s; }
@@ -20,7 +20,7 @@ a { color: var(--accent); text-decoration: none; }
 
 .glass {
   background: var(--glass); border: 1px solid var(--border); border-radius: 20px;
-  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%);
   box-shadow: 0 18px 50px rgba(0,0,0,.35);
 }
 
@@ -148,3 +148,16 @@ body { background:#000; transition:background .4s,color .4s; }
 .profile-stats span{color:var(--muted);font-size:.85rem}
 .live{color:var(--wa)}
 @media(max-width:640px){.profile-card{justify-content:center;text-align:center}.profile-stats,.profile-card .card-links{justify-content:center}}
+
+/* Lightweight CSS animation */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.hero-anim { animation: fadeUp .65s cubic-bezier(.22,1,.36,1) both; }
+.reveal { transition: opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1); }
+.reveal.in { transition: opacity .3s ease, transform .25s ease, border-color .25s ease; }
+.grid .card:hover, .profile-card.reveal.in:hover { transform: translateY(-6px) scale(1.015); }
+.profile-card { transition: opacity .65s ease, transform .25s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim, .orb, .wa-float { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
