@@ -157,6 +157,16 @@ footer{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:36px 
   .skill-row{grid-template-columns:1fr;gap:7px}
   .wa-float{width:54px;height:54px;bottom:16px;inset-inline-end:16px}
 }
+
+/* Interactive tilt logo + draggable skill chips (water-light, pointer only) */
+.tilt-zone{perspective:720px;width:max-content;max-width:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.tilt-inner{transform-style:preserve-3d;will-change:transform}
+.tilt-inner .avatar{transform:translate3d(calc(var(--px,0)*7px),calc(var(--py,0)*7px),34px)}
+.tilt-inner h1{transform:translate3d(calc(var(--px,0)*-4px),calc(var(--py,0)*-4px),16px)}
+.drag-chip{position:relative;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform;transition:opacity var(--t),background var(--t),border-color var(--t)}
+.drag-chip:active{cursor:grabbing}
+.drag-chip.dragging{z-index:5;background:var(--glass-hover);border-color:var(--line);box-shadow:var(--glass-shine),0 10px 26px rgba(0,0,0,.28)}
+.chips.has-drag .drag-chip:not(.dragging){opacity:.55;transform:scale(.95);transition:opacity var(--t),transform var(--t)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}

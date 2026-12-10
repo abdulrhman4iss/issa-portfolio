@@ -168,6 +168,112 @@ function SlidingNav({ className, labels, ids, active, onPick, ariaLabel, side = 
   )
 }
 
+
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* Logo + avatar tilt/parallax following finger or cursor, springing back on release */
+function TiltHero({ children }) {
+  const zoneRef = useRef(null)
+  const innerRef = useRef(null)
+  const st = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0 })
+
+  useEffect(() => () => { if (st.current.raf) cancelAnimationFrame(st.current.raf) }, [])
+
+  const loop = () => {
+    const a = st.current
+    a.vx = (a.vx + (a.tx - a.x) * 0.09) * 0.8
+    a.vy = (a.vy + (a.ty - a.y) * 0.09) * 0.8
+    a.x += a.vx; a.y += a.vy
+    const el = innerRef.current
+    if (el) {
+      el.style.transform = `rotateY(${(a.x * 12).toFixed(2)}deg) rotateX(${(-a.y * 10).toFixed(2)}deg)`
+      el.style.setProperty('--px', a.x.toFixed(3))
+      el.style.setProperty('--py', a.y.toFixed(3))
+    }
+    if (Math.abs(a.tx - a.x) + Math.abs(a.ty - a.y) + Math.abs(a.vx) + Math.abs(a.vy) > 0.002) {
+      a.raf = requestAnimationFrame(loop)
+    } else {
+      a.raf = 0; a.x = a.tx; a.y = a.ty
+      if (el && !a.tx && !a.ty) { el.style.transform = ''; el.style.removeProperty('--px'); el.style.removeProperty('--py') }
+    }
+  }
+  const kick = () => { if (!st.current.raf) st.current.raf = requestAnimationFrame(loop) }
+  const move = (e) => {
+    if (reducedMotion()) return
+    const r = zoneRef.current.getBoundingClientRect()
+    const pad = 60
+    st.current.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1))
+    st.current.ty = Math.max(-1, Math.min(1, ((e.clientY - (r.top - pad)) / (r.height + pad * 2)) * 2 - 1))
+    kick()
+  }
+  const leave = () => { st.current.tx = 0; st.current.ty = 0; kick() }
+
+  return (
+    <div ref={zoneRef} className="tilt-zone" onPointerMove={move} onPointerDown={move} onPointerLeave={leave} onPointerUp={leave} onPointerCancel={leave}>
+      <div ref={innerRef} className="tilt-inner">{children}</div>
+    </div>
+  )
+}
+
+/* Skill chip you can drag with a finger; springs back like water on release */
+function DragChip({ children }) {
+  const ref = useRef(null)
+  const st = useRef(null)
+
+  useEffect(() => () => { if (st.current?.raf) cancelAnimationFrame(st.current.raf) }, [])
+
+  const springBack = (x, y, vx, vy) => {
+    const el = ref.current
+    if (!el) return
+    const a = { x, y, vx, vy, raf: 0 }
+    st.current = a
+    const step = () => {
+      a.vx = (a.vx - a.x * 0.11) * 0.78
+      a.vy = (a.vy - a.y * 0.11) * 0.78
+      a.x += a.vx; a.y += a.vy
+      el.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px) rotate(${(a.x * 0.04).toFixed(2)}deg)`
+      if (Math.abs(a.x) + Math.abs(a.y) + Math.abs(a.vx) + Math.abs(a.vy) > 0.4) {
+        a.raf = requestAnimationFrame(step)
+      } else {
+        el.style.transform = ''; el.classList.remove('dragging')
+        el.parentElement?.classList.remove('has-drag')
+        st.current = null
+      }
+    }
+    a.raf = requestAnimationFrame(step)
+  }
+
+  const down = (e) => {
+    if (reducedMotion() || e.button > 0) return
+    const el = ref.current
+    if (st.current?.raf) cancelAnimationFrame(st.current.raf)
+    el.setPointerCapture(e.pointerId)
+    el.classList.add('dragging')
+    el.parentElement?.classList.add('has-drag')
+    st.current = { sx: e.clientX, sy: e.clientY, x: 0, y: 0, lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, raf: 0 }
+  }
+  const move = (e) => {
+    const a = st.current
+    if (!a || a.raf) return
+    const clamp = (v) => Math.max(-130, Math.min(130, v))
+    a.x = clamp(e.clientX - a.sx); a.y = clamp(e.clientY - a.sy)
+    a.vx = (e.clientX - a.lx) * 0.55; a.vy = (e.clientY - a.ly) * 0.55
+    a.lx = e.clientX; a.ly = e.clientY
+    ref.current.style.transform = `translate(${a.x}px, ${a.y}px) rotate(${(a.x * 0.04).toFixed(2)}deg) scale(1.12)`
+  }
+  const up = () => {
+    const a = st.current
+    if (!a || a.raf) return
+    springBack(a.x, a.y, Math.max(-14, Math.min(14, a.vx)), Math.max(-14, Math.min(14, a.vy)))
+  }
+
+  return (
+    <span ref={ref} className="chip drag-chip" dir="ltr" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+      {children}
+    </span>
+  )
+}
+
 function OrderForm({ t }) {
   const [form, setForm] = useState({ name: '', type: t.types[0], budget: '', details: '' })
   useEffect(() => { setForm((f) => ({ ...f, type: t.types[0] })) }, [t])
@@ -272,8 +378,10 @@ export default function App() {
         <aside className="side">
           <div className="side-top">
             <div className="side-controls">{controls}</div>
-            <img className="avatar" src="https://github.com/abdulrhman4iss.png" alt="issa" />
-            <h1 dir="ltr"><span className="prompt">&gt;_</span> issa</h1>
+            <TiltHero>
+              <img className="avatar" src="https://github.com/abdulrhman4iss.png" alt="issa" draggable="false" />
+              <h1 dir="ltr"><span className="prompt">&gt;_</span> issa</h1>
+            </TiltHero>
             <h2 className="side-title" dir="ltr">Laravel · Flutter · React</h2>
             <p className="side-sub">{t.heroSub}</p>
             <SlidingNav className="side-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" side />
@@ -296,7 +404,7 @@ export default function App() {
             {skillItems.map((items, i) => (
               <div className="skill-row reveal" key={i}>
                 <h4>{t.skillGroups[i]}</h4>
-                <div className="chips">{items.map((x) => <span className="chip" key={x} dir="ltr">{x}</span>)}</div>
+                <div className="chips">{items.map((x) => <DragChip key={x}>{x}</DragChip>)}</div>
               </div>
             ))}
           </section>
