@@ -13,7 +13,7 @@ const T = {
     seeWork: 'See my work', chatWa: 'Chat on WhatsApp', orderBtn: 'Order a project',
     heroStats: [['Laravel', 'Systems & APIs'], ['Flutter', 'Android apps'], ['React', 'Modern web UI']],
     profileH: 'My GitHub profile', profileTag: 'GitHub profile', live: '● live',
-    stats: ['Public repos', 'Followers', 'Following'], ghPage: 'GitHub page', ghReadme: 'Profile README',
+    ghPage: 'View GitHub',
     bioFallback: 'Software developer | Laravel · Flutter · React | Building management systems & practical apps',
     aboutH: 'About me',
     about: [
@@ -54,7 +54,7 @@ const T = {
     seeWork: 'شاهد أعمالي', chatWa: 'كلّمني واتساب', orderBtn: 'اطلب مشروعك',
     heroStats: [['Laravel', 'أنظمة وواجهات برمجية'], ['Flutter', 'تطبيقات أندرويد'], ['React', 'واجهات ويب عصرية']],
     profileH: 'بروفايلي على GitHub', profileTag: 'بروفايل GitHub', live: '● مباشر',
-    stats: ['مشروع عام', 'متابِع', 'يتابع'], ghPage: 'صفحة GitHub', ghReadme: 'ملف البروفايل',
+    ghPage: 'عرض GitHub',
     bioFallback: 'مطوّر برمجيات | Laravel · Flutter · React | أبني أنظمة إدارة وتطبيقات عملية',
     aboutH: 'عني',
     about: [
@@ -90,9 +90,9 @@ const T = {
 }
 
 const fallbackRepos = [
-  { id: 1, name: 'OUDDA-Asset-Management-System', description: 'Smart asset management with QR codes — Laravel, PHP, MySQL.', language: 'PHP', stargazers_count: 1, forks_count: 1, html_url: `${GITHUB}/OUDDA-Asset-Management-System` },
-  { id: 2, name: 'daftar-debts', description: 'Offline Arabic debt-notebook app for grocery shops — Flutter.', language: 'Dart', stargazers_count: 0, forks_count: 0, html_url: `${GITHUB}/daftar-debts` },
-  { id: 3, name: 'clinic', description: 'Flutter clinic app.', language: 'Dart', stargazers_count: 1, forks_count: 0, html_url: `${GITHUB}/clinic` },
+  { id: 1, name: 'OUDDA-Asset-Management-System', description: 'Smart asset management with QR codes — Laravel, PHP, MySQL.', language: 'PHP', html_url: `${GITHUB}/OUDDA-Asset-Management-System` },
+  { id: 2, name: 'daftar-debts', description: 'Offline Arabic debt-notebook app for grocery shops — Flutter.', language: 'Dart', html_url: `${GITHUB}/daftar-debts` },
+  { id: 3, name: 'clinic', description: 'Flutter clinic app.', language: 'Dart', html_url: `${GITHUB}/clinic` },
 ]
 
 const skillItems = [
@@ -119,7 +119,6 @@ function useReveal(dep) {
 const fallbackProfile = {
   avatar_url: 'https://github.com/abdulrhman4iss.png',
   name: 'aboodissa', login: 'abdulrhman4iss', bio: '',
-  public_repos: '—', followers: '—', following: '—',
 }
 
 function GitHubProfile({ t }) {
@@ -131,20 +130,13 @@ function GitHubProfile({ t }) {
       .then((d) => { setProfile({ ...fallbackProfile, ...d }); setLiveProfile(true) })
       .catch(() => {})
   }, [])
-  const stats = [[profile.public_repos, t.stats[0]], [profile.followers, t.stats[1]], [profile.following, t.stats[2]]]
   return (
     <div className="glass card profile-card reveal">
       <div className="avatar-wrap"><img className="avatar" src={profile.avatar_url} alt="issa GitHub" /></div>
       <div className="profile-main">
-        <p className="tag">{t.profileTag} {liveProfile && <span className="live">{t.live}</span>}</p>
         <h3 dir="ltr">{profile.name || 'aboodissa'} <span className="muted">@{profile.login}</span></h3>
-        <p>{profile.bio || t.bioFallback}</p>
-        <div className="profile-stats">
-          {stats.map(([n, label]) => <div key={label}><strong>{n}</strong><span>{label}</span></div>)}
-        </div>
         <div className="card-links">
           <a className="btn small primary" href={GITHUB} target="_blank" rel="noreferrer">{t.ghPage}</a>
-          <a className="btn small" href={`${GITHUB}/abdulrhman4iss`} target="_blank" rel="noreferrer">{t.ghReadme}</a>
         </div>
       </div>
     </div>
@@ -294,7 +286,6 @@ export default function App() {
                   <p>{r.description || t.noDesc}</p>
                   <p className="repo-meta">
                     {r.language && <span className="chip" dir="ltr">{r.language}</span>}
-                    <span>★ {r.stargazers_count}</span><span>⑂ {r.forks_count}</span>
                   </p>
                 </a>
               ))}
