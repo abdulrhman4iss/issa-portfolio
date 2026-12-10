@@ -8,22 +8,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   --bg:#000;--bg2:#111;--text:#e8e8e8;--head:#fff;--muted:#c9c9c9;
   --accent:#fff;--on-accent:#000;--accent-soft:rgba(255,255,255,.12);--line:rgba(255,255,255,.55);
   --card-hover:rgba(255,255,255,.07);--input:#0a0a0a;--input-line:rgba(255,255,255,.45);
-  --spot:rgba(255,255,255,.06);--bar:rgba(0,0,0,.72);
-  --glass:rgba(255,255,255,.06);--glass-hover:rgba(255,255,255,.12);--glass-line:rgba(255,255,255,.22);--glass-shine:inset 0 1px 0 rgba(255,255,255,.14);
+  --spot:rgba(96,165,250,.07);--bar:rgba(0,0,0,.72);
+  --glass:rgba(96,165,250,.08);--glass-hover:rgba(96,165,250,.15);--glass-line:rgba(147,197,253,.28);--glass-shine:inset 0 1px 0 rgba(191,219,254,.18),0 0 18px rgba(59,130,246,.08);
   /* WhatsApp: black glass, white line + icon */
-  --wa-bg:rgba(0,0,0,.72);--wa-fg:#fff;--wa-line:rgba(255,255,255,.85);
-  --wa-hover-bg:#fff;--wa-hover-fg:#000;--wa-shadow:0 4px 16px rgba(255,255,255,.12);
+  --wa-bg:rgba(8,20,40,.72);--wa-fg:#fff;--wa-line:rgba(255,255,255,.85);
+  --wa-hover-bg:#fff;--wa-hover-fg:#000;--wa-shadow:0 4px 18px rgba(59,130,246,.22);
 }
 [data-theme=light]{
   color-scheme:light;
   --bg:#fff;--bg2:#fff;--text:#111;--head:#000;--muted:#2b2b2b;
   --accent:#000;--on-accent:#fff;--accent-soft:rgba(0,0,0,.08);--line:rgba(0,0,0,.6);
-  --card-hover:#f7f7f7;--input:#fff;--input-line:rgba(0,0,0,.65);
-  --spot:rgba(0,0,0,.05);--bar:rgba(255,255,255,.78);
-  --glass:rgba(255,255,255,.55);--glass-hover:rgba(0,0,0,.06);--glass-line:rgba(0,0,0,.18);--glass-shine:inset 0 1px 0 rgba(255,255,255,.9);
+  --card-hover:#f0f7ff;--input:#fff;--input-line:rgba(0,0,0,.65);
+  --spot:rgba(147,197,253,.14);--bar:rgba(255,255,255,.78);
+  --glass:rgba(219,234,254,.55);--glass-hover:rgba(191,219,254,.65);--glass-line:rgba(96,165,250,.35);--glass-shine:inset 0 1px 0 rgba(255,255,255,.95),0 0 18px rgba(147,197,253,.25);
   /* WhatsApp inverted: solid black, white icon inside */
   --wa-bg:#000;--wa-fg:#fff;--wa-line:#000;
-  --wa-hover-bg:#fff;--wa-hover-fg:#000;--wa-shadow:0 4px 16px rgba(0,0,0,.16);
+  --wa-hover-bg:#fff;--wa-hover-fg:#000;--wa-shadow:0 4px 18px rgba(59,130,246,.25);
 }
 html{scroll-behavior:smooth;background:var(--bg);color:var(--text)}
 body{margin:0;background:radial-gradient(900px 500px at 15% 0,var(--bg2),transparent),var(--bg);color:var(--text);
@@ -188,3 +188,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:36px 
 #projects li.has-extra .project{padding-bottom:4px}
 #projects .extra-link{padding:0 14px 10px}
 @media(min-width:1024px){#projects{padding-bottom:40px}#projects .sec-head.sub{margin-top:18px}}
+
+/* Featured project action buttons: clear glass links under each card */
+.project-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.project-actions .btn{text-decoration:none}
+.copy-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.copy-input{flex:1;min-width:0;padding:8px 12px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);color:var(--head);font:inherit;font-size:.8rem;text-overflow:ellipsis;backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur))}
+.copy-input:focus{outline:1px solid var(--line);outline-offset:1px}
+#projects .project .note{margin:10px 0 0}

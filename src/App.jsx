@@ -43,11 +43,19 @@ const T = {
     waMe: 'WhatsApp me',
     waHello: 'Hello issa 👋 I saw your portfolio and I would like to discuss a project.',
     orderMsg: (f) => ['Hello issa 👋 I would like to order a project.', '', `Name: ${f.name || '-'}`, `Project type: ${f.type}`, f.budget ? `Budget: ${f.budget}` : null, '', 'Details:', f.details || '-'].filter(Boolean).join('\n'),
+    copyLink: 'Copy link', copied: 'Copied!',
     featured: [
-      { name: 'OUDDA Asset Management System', tag: 'Laravel · PHP · MySQL', desc: 'Smart asset & equipment management system with QR codes, inventory, borrowing, returns, maintenance tracking and full history.', link: `${GITHUB}/OUDDA-Asset-Management-System`, cta: 'View on GitHub' },
-      { name: 'Daftar Debts — دفتر الديون', tag: 'Flutter · Offline-first · Arabic', desc: 'A light, modern Arabic debt-notebook app for grocery shop owners. Works fully offline, customer statements as text or PDF, reports, dark mode and in-app updates.', link: `${GITHUB}/daftar-debts`, cta: 'View on GitHub', extra: { label: 'Live web preview', link: 'https://abdulrhman4iss.github.io/daftar-debts/' } },
-      { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'Student app used by my classmates: doctors upload course files, students search and download them. Firebase/NoSQL for data, Supabase Storage for files.', link: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk', cta: 'Download the app', note: 'Tip: copy the link and paste it into Chrome for a faster, more reliable download.' },
-      { name: 'Clinic', tag: 'Flutter · Dart', desc: 'A Flutter clinic app with a clean, practical interface for everyday clinic workflows.', link: `${GITHUB}/clinic`, cta: 'View on GitHub' },
+      { name: 'OUDDA Asset Management System', tag: 'Laravel · PHP · MySQL', desc: 'Smart asset & equipment management system with QR codes, inventory, borrowing, returns, maintenance tracking and full history.', links: [{ label: 'Code', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
+      { name: 'Daftar Debts — دفتر الديون', tag: 'Flutter · Offline-first · Arabic', desc: 'A light, modern Arabic debt-notebook app for grocery shop owners. Works fully offline, customer statements as text or PDF, reports, dark mode and in-app updates.', links: [
+        { label: 'Code', href: `${GITHUB}/daftar-debts` },
+        { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/daftar-debts/releases/download/v0.2.3/app-arm64-v8a-release.apk' },
+        { label: 'Live web preview', href: 'https://abdulrhman4iss.github.io/daftar-debts/' },
+      ] },
+      { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'Student app used by my classmates: doctors upload course files, students search and download them. Firebase/NoSQL for data, Supabase Storage for files.', note: 'Copy the link and paste it into Chrome to download — faster and more reliable.', copyHref: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk' },
+      { name: 'Clinic', tag: 'Flutter · Dart', desc: 'A Flutter clinic app with a clean, practical interface for everyday clinic workflows.', links: [
+        { label: 'Code', href: `${GITHUB}/clinic` },
+        { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/clinic/releases/download/v1.0.0/app-arm64-v8a-release.apk' },
+      ] },
     ],
   },
   ar: {
@@ -84,11 +92,19 @@ const T = {
     waMe: 'راسلني واتساب',
     waHello: 'مرحبًا issa 👋 شاهدت موقعك وأريد مناقشة مشروع.',
     orderMsg: (f) => ['مرحبًا issa 👋 أريد طلب مشروع.', '', `الاسم: ${f.name || '-'}`, `نوع المشروع: ${f.type}`, f.budget ? `الميزانية: ${f.budget}` : null, '', 'التفاصيل:', f.details || '-'].filter(Boolean).join('\n'),
+    copyLink: 'انسخ الرابط', copied: 'تم النسخ!',
     featured: [
-      { name: 'OUDDA — نظام إدارة الأصول', tag: 'Laravel · PHP · MySQL', desc: 'نظام ذكي لإدارة الأصول والمعدات برموز QR: جرد واستعارة وإرجاع وتتبع صيانة وسجل كامل.', link: `${GITHUB}/OUDDA-Asset-Management-System`, cta: 'عرض على GitHub' },
-      { name: 'دفتر الديون — Daftar Debts', tag: 'Flutter · بدون إنترنت · عربي', desc: 'تطبيق دفتر ديون عربي خفيف وعصري لأصحاب البقالات. يعمل بالكامل بدون إنترنت، كشوف حساب نصية وPDF، تقارير، وضع ليلي وتحديثات داخل التطبيق.', link: `${GITHUB}/daftar-debts`, cta: 'عرض على GitHub', extra: { label: 'معاينة ويب مباشرة', link: 'https://abdulrhman4iss.github.io/daftar-debts/' } },
-      { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'تطبيق طلاب يستخدمه زملائي: الدكاترة يرفعون ملفات المواد والطلاب يبحثون وينزّلونها. Firebase/NoSQL للبيانات وSupabase Storage للملفات.', link: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk', cta: 'تنزيل التطبيق', note: 'نصيحة: انسخ الرابط والصقه في Chrome لتنزيل أسرع وأكثر موثوقية.' },
-      { name: 'Clinic — تطبيق عيادة', tag: 'Flutter · Dart', desc: 'تطبيق عيادة بـFlutter بواجهة نظيفة وعملية لسير العمل اليومي في العيادات.', link: `${GITHUB}/clinic`, cta: 'عرض على GitHub' },
+      { name: 'OUDDA — نظام إدارة الأصول', tag: 'Laravel · PHP · MySQL', desc: 'نظام ذكي لإدارة الأصول والمعدات برموز QR: جرد واستعارة وإرجاع وتتبع صيانة وسجل كامل.', links: [{ label: 'الكود', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
+      { name: 'دفتر الديون — Daftar Debts', tag: 'Flutter · بدون إنترنت · عربي', desc: 'تطبيق دفتر ديون عربي خفيف وعصري لأصحاب البقالات. يعمل بالكامل بدون إنترنت، كشوف حساب نصية وPDF، تقارير، وضع ليلي وتحديثات داخل التطبيق.', links: [
+        { label: 'الكود', href: `${GITHUB}/daftar-debts` },
+        { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/daftar-debts/releases/download/v0.2.3/app-arm64-v8a-release.apk' },
+        { label: 'معاينة ويب', href: 'https://abdulrhman4iss.github.io/daftar-debts/' },
+      ] },
+      { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'تطبيق طلاب يستخدمه زملائي: الدكاترة يرفعون ملفات المواد والطلاب يبحثون وينزّلونها. Firebase/NoSQL للبيانات وSupabase Storage للملفات.', note: 'انسخ الرابط والصقه في Chrome للتنزيل — أسرع وأكثر موثوقية.', copyHref: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk' },
+      { name: 'Clinic — تطبيق عيادة', tag: 'Flutter · Dart', desc: 'تطبيق عيادة بـFlutter بواجهة نظيفة وعملية لسير العمل اليومي في العيادات.', links: [
+        { label: 'الكود', href: `${GITHUB}/clinic` },
+        { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/clinic/releases/download/v1.0.0/app-arm64-v8a-release.apk' },
+      ] },
     ],
   },
 }
@@ -111,6 +127,25 @@ const GhIcon = ({ size = 22 }) => (
 )
 
 const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>
+
+function CopyLink({ href, copyLabel, copiedLabel }) {
+  const [done, setDone] = useState(false)
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(href) }
+    catch {
+      const ta = document.createElement('textarea')
+      ta.value = href; document.body.appendChild(ta); ta.select()
+      document.execCommand('copy'); ta.remove()
+    }
+    setDone(true); setTimeout(() => setDone(false), 2000)
+  }
+  return (
+    <div className="copy-row">
+      <input className="copy-input" readOnly value={href} dir="ltr" onFocus={(e) => e.target.select()} aria-label={copyLabel} />
+      <button type="button" className="btn small" onClick={copy}>{done ? copiedLabel : copyLabel}</button>
+    </div>
+  )
+}
 
 function useReveal(dep) {
   useEffect(() => {
@@ -413,16 +448,23 @@ export default function App() {
             <h3 className="sec-head">{t.featuredH}</h3>
             <ul className="project-list">
               {t.featured.map((p) => (
-                <li key={p.name} className={`reveal${p.extra ? ' has-extra' : ''}`}>
-                  <a className="project" href={p.link} target="_blank" rel="noreferrer">
-                    <h4>{p.name}<Arrow /></h4>
+                <li key={p.name} className="reveal">
+                  <article className="project">
+                    <h4>{p.name}</h4>
                     <p>{p.desc}</p>
-                    {p.note && <p className="note">{p.note}</p>}
                     <div className="chips">
                       {p.tag.split(' · ').map((x) => <span className="chip" key={x} dir="ltr">{x}</span>)}
                     </div>
-                  </a>
-                  {p.extra && <a className="extra-link" href={p.extra.link} target="_blank" rel="noreferrer">{p.extra.label}<Arrow /></a>}
+                    {p.links && (
+                      <div className="project-actions">
+                        {p.links.map((l) => (
+                          <a key={l.href} className="btn small" href={l.href} target="_blank" rel="noreferrer">{l.label}<Arrow /></a>
+                        ))}
+                      </div>
+                    )}
+                    {p.copyHref && <p className="note">{p.note}</p>}
+                    {p.copyHref && <CopyLink href={p.copyHref} copyLabel={t.copyLink} copiedLabel={t.copied} />}
+                  </article>
                 </li>
               ))}
             </ul>
