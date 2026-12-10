@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const GITHUB = 'https://github.com/abdulrhman4iss'
 const WHATSAPP_NUMBER = '967773360830'
@@ -125,6 +125,49 @@ function useReveal(dep) {
   }, [dep])
 }
 
+/* One glass pill that slides itself to the active item (mobile bar + side nav) */
+function SlidingNav({ className, labels, ids, active, onPick, ariaLabel, side = false }) {
+  const navRef = useRef(null)
+  const [box, setBox] = useState(null)
+  const [ready, setReady] = useState(false)
+
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+    const measure = () => {
+      const el = nav.querySelector('a.active')
+      if (!el || !el.offsetWidth) return
+      setBox({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight })
+      requestAnimationFrame(() => setReady(true))
+    }
+    measure()
+    addEventListener('resize', measure)
+    if (document.fonts?.ready) document.fonts.ready.then(measure)
+    return () => removeEventListener('resize', measure)
+  }, [active, labels])
+
+  return (
+    <nav ref={navRef} className={className} aria-label={ariaLabel}>
+      <span
+        className={`nav-indicator${ready ? ' ready' : ''}`}
+        aria-hidden="true"
+        style={box ? { transform: `translate(${box.x}px, ${box.y}px)`, width: box.w, height: box.h, opacity: 1 } : { opacity: 0 }}
+      />
+      {labels.map((label, i) => (
+        <a
+          key={ids[i]}
+          className={active === ids[i] ? 'active' : ''}
+          href={`#${ids[i]}`}
+          aria-current={active === ids[i] ? 'true' : undefined}
+          onClick={() => onPick(ids[i])}
+        >
+          {side ? <><span className="nav-line" /><span className="nav-text">{label}</span></> : label}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
 function OrderForm({ t }) {
   const [form, setForm] = useState({ name: '', type: t.types[0], budget: '', details: '' })
   useEffect(() => { setForm((f) => ({ ...f, type: t.types[0] })) }, [t])
@@ -222,11 +265,7 @@ export default function App() {
           <a className="logo" href="#top" dir="ltr">&gt;_ issa</a>
           {controls}
         </div>
-        <nav className="mobile-nav">
-          {t.nav.map((label, i) => (
-            <a key={navIds[i]} className={active === navIds[i] ? 'active' : ''} href={`#${navIds[i]}`}>{label}</a>
-          ))}
-        </nav>
+        <SlidingNav className="mobile-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" />
       </header>
 
       <div className="layout" id="top">
@@ -237,13 +276,7 @@ export default function App() {
             <h1 dir="ltr"><span className="prompt">&gt;_</span> issa</h1>
             <h2 className="side-title" dir="ltr">Laravel · Flutter · React</h2>
             <p className="side-sub">{t.heroSub}</p>
-            <nav className="side-nav" aria-label="Sections">
-              {t.nav.map((label, i) => (
-                <a key={navIds[i]} className={active === navIds[i] ? 'active' : ''} href={`#${navIds[i]}`}>
-                  <span className="nav-line" /><span className="nav-text">{label}</span>
-                </a>
-              ))}
-            </nav>
+            <SlidingNav className="side-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" side />
           </div>
           <div className="side-bottom">
             <a className="social gh-social" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GhIcon size={28} /></a>
