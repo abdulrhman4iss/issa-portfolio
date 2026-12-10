@@ -128,6 +128,12 @@ const GhIcon = ({ size = 22 }) => (
 
 const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>
 
+const ThemeIcon = ({ dark }) => dark ? (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+) : (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+)
+
 function CopyLink({ href, copyLabel, copiedLabel }) {
   const [done, setDone] = useState(false)
   const copy = async () => {
@@ -328,7 +334,7 @@ function OrderForm({ t }) {
       <label className="full">{t.fDetails}
         <textarea value={form.details} onChange={set('details')} rows="4" placeholder={t.fDetailsPh} required />
       </label>
-      <button type="submit" className="btn wa full"><WaIcon size={19} />{t.fSend}</button>
+      <button type="submit" className="btn wa full"><WaIcon size={20} />{t.fSend}</button>
       <p className="form-note">{t.fNote}</p>
     </form>
   )
@@ -392,7 +398,7 @@ export default function App() {
         <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
       </div>
       <button className="icon-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Theme">
-        {theme === 'dark' ? '☀' : '🌙'}
+        <ThemeIcon dark={theme === 'dark'} />
       </button>
     </div>
   )
@@ -422,8 +428,8 @@ export default function App() {
             <SlidingNav className="side-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" side />
           </div>
           <div className="side-bottom">
-            <a className="social gh-social" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GhIcon size={28} /></a>
-            <a className="social wa-social" href={waLink(t.waHello)} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WaIcon size={24} /></a>
+            <a className="social gh-social" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GhIcon size={26} /></a>
+            <a className="social wa-social" href={waLink(t.waHello)} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WaIcon size={25} /></a>
             <a className="btn small outline" href={GITHUB} target="_blank" rel="noreferrer">{t.ghPage}<Arrow /></a>
           </div>
         </aside>
@@ -496,8 +502,8 @@ export default function App() {
             <h3 className="sec-head">{t.contactH}</h3>
             <p className="prose reveal">{t.contactP}</p>
             <div className="card-links reveal">
-              <a className="btn wa" href={waLink(t.waHello)} target="_blank" rel="noreferrer"><WaIcon size={19} />{t.waMe}</a>
-              <a className="btn outline" href={GITHUB} target="_blank" rel="noreferrer" dir="ltr"><GhIcon size={21} />github.com/abdulrhman4iss</a>
+              <a className="btn wa" href={waLink(t.waHello)} target="_blank" rel="noreferrer"><WaIcon size={20} />{t.waMe}</a>
+              <a className="btn outline" href={GITHUB} target="_blank" rel="noreferrer" dir="ltr"><GhIcon size={20} />github.com/abdulrhman4iss</a>
             </div>
           </section>
 
@@ -509,7 +515,7 @@ export default function App() {
       </div>
 
       <a className="wa-float" href={waLink(t.waHello)} target="_blank" rel="noreferrer" aria-label="WhatsApp">
-        <WaIcon size={30} />
+        <WaIcon size={28} />
       </a>
     </>
   )
