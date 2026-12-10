@@ -179,9 +179,12 @@ export default function App() {
 
   useEffect(() => {
     const glow = document.getElementById('spotlight')
-    const move = (e) => { if (glow) glow.style.background = `radial-gradient(600px at ${e.clientX}px ${e.clientY}px, var(--spot), transparent 80%)` }
+    if (!glow || matchMedia('(pointer: coarse)').matches) return
+    let raf = 0, x = 0, y = 0
+    const paint = () => { raf = 0; glow.style.background = `radial-gradient(600px at ${x}px ${y}px, var(--spot), transparent 80%)` }
+    const move = (e) => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(paint) }
     addEventListener('pointermove', move, { passive: true })
-    return () => removeEventListener('pointermove', move)
+    return () => { removeEventListener('pointermove', move); if (raf) cancelAnimationFrame(raf) }
   }, [])
 
   useEffect(() => {
