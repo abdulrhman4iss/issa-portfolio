@@ -115,24 +115,6 @@ function useReveal(dep) {
   }, [dep])
 }
 
-function useTyping(words) {
-  const [text, setText] = useState('')
-  useEffect(() => {
-    let wi = 0, ci = 0, del = false, timer
-    const tick = () => {
-      const word = words[wi % words.length]
-      ci += del ? -1 : 1
-      setText(word.slice(0, ci))
-      let wait = del ? 34 : 68
-      if (!del && ci === word.length) { wait = 1900; del = true }
-      else if (del && ci === 0) { del = false; wi++; wait = 380 }
-      timer = setTimeout(tick, wait)
-    }
-    timer = setTimeout(tick, 300)
-    return () => clearTimeout(timer)
-  }, [words])
-  return text
-}
 
 const fallbackProfile = {
   avatar_url: 'https://github.com/abdulrhman4iss.png',
@@ -200,7 +182,6 @@ export default function App() {
   const [repos, setRepos] = useState(null)
   const [live, setLive] = useState(false)
   const t = T[lang]
-  const typed = useTyping(t.roles)
   useReveal(repos)
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('issa-theme', theme) }, [theme])
   useEffect(() => {
@@ -254,7 +235,7 @@ export default function App() {
           <h1 className="hero-anim" dir="ltr" style={{ animationDelay: '.08s' }}>
             <span className="prompt">&gt;_</span> <span className="grad">issa</span>
           </h1>
-          <p className="typing hero-anim" style={{ animationDelay: '.16s' }}>{typed}<span className="caret" /></p>
+          <p className="typing hero-anim" style={{ animationDelay: '.16s' }}>{t.roles[0]}</p>
           <p className="hero-sub hero-anim" style={{ animationDelay: '.24s' }}>{t.heroSub}</p>
           <div className="hero-cta hero-anim" style={{ animationDelay: '.32s' }}>
             <a className="btn primary big" href="#projects">{t.seeWork}</a>
