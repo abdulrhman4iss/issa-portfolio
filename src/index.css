@@ -177,3 +177,14 @@ footer{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:36px 
   .reveal{opacity:1;transform:none;transition:none}
   *{transition:none!important}
 }
+
+/* Featured projects: no excess gap, cards sit close like other sections */
+#projects{padding-top:14px}
+#projects .sec-head{margin-bottom:10px}
+#projects .sec-head.sub{margin-top:18px}
+#projects .project{padding:12px 14px}
+#projects .project h4{margin-bottom:4px}
+#projects .project p{margin-bottom:8px}
+#projects li.has-extra .project{padding-bottom:4px}
+#projects .extra-link{padding:0 14px 10px}
+@media(min-width:1024px){#projects{padding-bottom:40px}#projects .sec-head.sub{margin-top:18px}}
