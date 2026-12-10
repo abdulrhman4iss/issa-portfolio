@@ -23,18 +23,18 @@
   --bg: #ffffff;
   --text: #0a0a0a;
   --muted: #555b63;
-  --blue: #3d6ea5;
-  --blue2: #2f5d8a;
-  --cyan: #5b8cbf;
+  --blue: #1d4ed8;
+  --blue2: #1e40af;
+  --cyan: #2563eb;
   --glass: rgba(255, 255, 255, .65);
-  --border: rgba(61, 110, 165, .22);
-  --border-soft: rgba(61, 110, 165, .14);
-  --chip: rgba(61, 110, 165, .07);
+  --border: rgba(37, 99, 235, .20);
+  --border-soft: rgba(37, 99, 235, .12);
+  --chip: rgba(37, 99, 235, .06);
   --input: rgba(255, 255, 255, .9);
   --shadow: rgba(0, 0, 0, .10);
-  --glow: rgba(61, 110, 165, .14);
-  --orb-op: .14;
-  --grid-line: rgba(61, 110, 165, .05);
+  --glow: rgba(37, 99, 235, .13);
+  --orb-op: .10;
+  --grid-line: rgba(37, 99, 235, .045);
 }
 
 html { scroll-behavior: smooth; }
@@ -50,7 +50,7 @@ a:hover { color: var(--cyan); }
 /* ===== Background: black void, blue orbs, grid ===== */
 .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); transition: background .4s; }
 :root[data-theme="dark"] .bg { background: radial-gradient(900px 500px at 80% -10%, #0a1420 0%, #000 55%), #000; }
-:root[data-theme="light"] .bg { background: radial-gradient(900px 500px at 80% -10%, #eef3f9 0%, #fff 55%), #fff; }
+:root[data-theme="light"] .bg { background: radial-gradient(900px 500px at 80% -10%, #eef2fb 0%, #fff 55%), #fff; }
 .grid-overlay {
   position: absolute; inset: 0;
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
@@ -220,12 +220,14 @@ footer {
 }
 
 .wa-float {
-  position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 60; width: 62px; height: 62px;
+  position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 60; width: 58px; height: 58px;
   border-radius: 50%; display: grid; place-items: center;
-  background: var(--text); color: var(--bg);
-  box-shadow: 0 10px 28px -8px var(--glow); transition: transform .3s;
+  background: #25D366; color: #fff;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, .35), 0 4px 14px rgba(0, 0, 0, .25); transition: transform .3s, box-shadow .3s;
 }
-.wa-float:hover { transform: translateY(-2px); color: var(--bg); }
+.wa-float:hover { transform: translateY(-2px) scale(1.04); color: #fff; box-shadow: 0 12px 30px rgba(37, 211, 102, .45), 0 4px 14px rgba(0, 0, 0, .25); }
+.btn.wa svg, .wa-float svg { flex: none; display: block; }
+@media (max-width: 640px) { .wa-float { width: 54px; height: 54px; bottom: 16px; inset-inline-end: 16px; } }
 
 /* ===== Motion (CSS only) ===== */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
