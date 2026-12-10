@@ -106,89 +106,23 @@ const skillItems = [
   ['Git & GitHub', 'GitHub Actions', 'Vercel', 'QR systems', 'PDF'],
 ]
 
+const GhIcon = ({ size = 22 }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36 1.06.36 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+)
+
+const Arrow = () => <span className="arrow" aria-hidden="true">↗</span>
+
 function useReveal(dep) {
   useEffect(() => {
     const els = document.querySelectorAll('.reveal:not(.in)')
     if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return }
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); setTimeout(() => { e.target.style.transitionDelay = '0s' }, 800) } }),
-      { threshold: 0.08 }
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }),
+      { threshold: 0.05 }
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [dep])
-}
-
-
-const fallbackProfile = {
-  avatar_url: 'https://github.com/abdulrhman4iss.png',
-  name: 'aboodissa', login: 'abdulrhman4iss', bio: '',
-}
-
-
-function Particles() {
-  useEffect(() => {
-    const cv = document.getElementById('stars'); if (!cv) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = cv.getContext('2d'); let w, h, raf, pts = []
-    const resize = () => { w = cv.width = innerWidth; h = cv.height = innerHeight
-      const n = Math.min(90, Math.floor(w * h / 22000))
-      pts = Array.from({length:n}, () => ({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,a:Math.random()*.5+.15})) }
-    resize(); addEventListener('resize', resize)
-    const tick = () => { ctx.clearRect(0,0,w,h)
-      for (const q of pts) { q.x+=q.vx; q.y+=q.vy; if(q.x<0||q.x>w)q.vx*=-1; if(q.y<0||q.y>h)q.vy*=-1
-        ctx.beginPath(); ctx.arc(q.x,q.y,q.r,0,7); ctx.fillStyle=`rgba(127,178,229,${q.a})`; ctx.shadowColor='rgba(127,178,229,.8)'; ctx.shadowBlur=6; ctx.fill() }
-      raf=requestAnimationFrame(tick) }
-    tick(); return () => { cancelAnimationFrame(raf); removeEventListener('resize', resize) }
-  }, [])
-  return <canvas id="stars" aria-hidden="true" />
-}
-
-function useFx() {
-  useEffect(() => {
-    const glow = document.getElementById('cursor-glow'); const bar = document.getElementById('progress')
-    let raf = 0
-    const move = (e) => { if (!glow || e.pointerType === 'touch') return
-      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { glow.style.transform = `translate(${e.clientX-260}px,${e.clientY-260}px)`; glow.style.opacity = 1 }) }
-    const scroll = () => { if (bar) { const d = document.documentElement; bar.style.transform = `scaleX(${d.scrollTop / Math.max(1, d.scrollHeight - innerHeight)})` } }
-    addEventListener('pointermove', move, {passive:true}); addEventListener('scroll', scroll, {passive:true}); scroll()
-    const tilt = (e) => { const c = e.currentTarget, r = c.getBoundingClientRect()
-      const x = (e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5
-      c.style.transform = `perspective(900px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-2px)`
-      c.style.setProperty('--mx', `${(x+.5)*100}%`); c.style.setProperty('--my', `${(y+.5)*100}%`) }
-    const untilt = (e) => { e.currentTarget.style.transform = '' }
-    const mag = (e) => { const c=e.currentTarget,r=c.getBoundingClientRect()
-      c.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)` }
-    const unmag = (e) => { e.currentTarget.style.transform='' }
-    const cards=[...document.querySelectorAll('.tilt')], btns=[...document.querySelectorAll('.magnetic')]
-    cards.forEach(c=>{c.addEventListener('pointermove',tilt);c.addEventListener('pointerleave',untilt)})
-    btns.forEach(c=>{c.addEventListener('pointermove',mag);c.addEventListener('pointerleave',unmag)})
-    return () => { removeEventListener('pointermove',move); removeEventListener('scroll',scroll)
-      cards.forEach(c=>{c.removeEventListener('pointermove',tilt);c.removeEventListener('pointerleave',untilt)})
-      btns.forEach(c=>{c.removeEventListener('pointermove',mag);c.removeEventListener('pointerleave',unmag)}) }
-  })
-}
-
-function GitHubProfile({ t }) {
-  const [profile, setProfile] = useState(fallbackProfile)
-  const [liveProfile, setLiveProfile] = useState(false)
-  useEffect(() => {
-    fetch('https://api.github.com/users/abdulrhman4iss', { headers: { Accept: 'application/vnd.github+json' } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-      .then((d) => { setProfile({ ...fallbackProfile, ...d }); setLiveProfile(true) })
-      .catch(() => {})
-  }, [])
-  return (
-    <div className="glass card profile-card reveal tilt">
-      <div className="avatar-wrap"><img className="avatar" src={profile.avatar_url} alt="issa GitHub" /></div>
-      <div className="profile-main">
-        <h3 dir="ltr">{profile.name || 'aboodissa'} <span className="muted">@{profile.login}</span></h3>
-        <div className="card-links">
-          <a className="btn small primary" href={GITHUB} target="_blank" rel="noreferrer">{t.ghPage}</a>
-        </div>
-      </div>
-    </div>
-  )
 }
 
 function OrderForm({ t }) {
@@ -197,7 +131,7 @@ function OrderForm({ t }) {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
   const submit = (e) => { e.preventDefault(); window.open(waLink(t.orderMsg(form)), '_blank', 'noopener') }
   return (
-    <form className="glass order-form reveal" onSubmit={submit}>
+    <form className="order-form reveal" onSubmit={submit}>
       <label>{t.fName}<input value={form.name} onChange={set('name')} placeholder={t.fNamePh} required /></label>
       <label>{t.fType}
         <select value={form.type} onChange={set('type')}>
@@ -210,7 +144,7 @@ function OrderForm({ t }) {
       <label className="full">{t.fDetails}
         <textarea value={form.details} onChange={set('details')} rows="4" placeholder={t.fDetailsPh} required />
       </label>
-      <button type="submit" className="btn wa full"><WaIcon size={20} />{t.fSend}</button>
+      <button type="submit" className="btn wa full"><WaIcon size={19} />{t.fSend}</button>
       <p className="form-note">{t.fNote}</p>
     </form>
   )
@@ -221,19 +155,34 @@ export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem('issa-lang') || 'en')
   const [repos, setRepos] = useState(null)
   const [live, setLive] = useState(false)
-  const [active, setActive] = useState('')
-  const [role, setRole] = useState(0)
-  useFx()
+  const [active, setActive] = useState('about')
   const t = T[lang]
   useReveal(repos)
-  useEffect(() => { const id=setInterval(()=>setRole(r=>(r+1)%4),3400); return ()=>clearInterval(id) },[])
-  useEffect(() => { const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-38% 0px -55% 0px'}); ['about','skills','projects','order','contact'].forEach(id=>{const el=document.getElementById(id); if(el)io.observe(el)}); return ()=>io.disconnect() },[])
+
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('issa-theme', theme) }, [theme])
   useEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.dir = t.dir
     localStorage.setItem('issa-lang', lang)
   }, [lang, t.dir])
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }),
+      { rootMargin: '-30% 0px -60% 0px' }
+    )
+    ;['about', 'skills', 'projects', 'order', 'contact'].forEach((id) => {
+      const el = document.getElementById(id); if (el) io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const glow = document.getElementById('spotlight')
+    const move = (e) => { if (glow) glow.style.background = `radial-gradient(600px at ${e.clientX}px ${e.clientY}px, var(--spot), transparent 80%)` }
+    addEventListener('pointermove', move, { passive: true })
+    return () => removeEventListener('pointermove', move)
+  }, [])
 
   useEffect(() => {
     fetch('https://api.github.com/users/abdulrhman4iss/repos?sort=updated&per_page=100', {
@@ -249,129 +198,129 @@ export default function App() {
   }, [])
 
   const navIds = ['about', 'skills', 'projects', 'order', 'contact']
+  const controls = (
+    <div className="controls">
+      <div className="lang-switch" role="group" aria-label="Language">
+        <button className={lang === 'ar' ? 'on' : ''} onClick={() => setLang('ar')}>عربي</button>
+        <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
+      </div>
+      <button className="icon-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Theme">
+        {theme === 'dark' ? '☀' : '🌙'}
+      </button>
+    </div>
+  )
 
   return (
     <>
-      <div className="bg" aria-hidden="true">
-        <span className="orb o1" /><span className="orb o2" /><span className="orb o3" />
-        <span className="grid-overlay" /><Particles />
-      </div>
+      <div id="spotlight" aria-hidden="true" />
 
-      <div id="progress" aria-hidden="true" /><div id="cursor-glow" aria-hidden="true" />
-      <header className="nav glass" dir="ltr">
-        <a className="logo" href="#top">&gt;_ issa</a>
-        <nav>
-          {t.nav.map((label, i) => <a key={navIds[i]} className={active===navIds[i]?'active':''} href={`#${navIds[i]}`}>{label}</a>)}
-        </nav>
-        <div className="nav-controls">
-          <div className="lang-switch" role="group" aria-label="Language">
-            <button className={lang === 'ar' ? 'on' : ''} onClick={() => setLang('ar')}>عربي</button>
-            <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
-          </div>
-          <button className="icon-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Theme">
-            {theme === 'dark' ? '☀' : '🌙'}
-          </button>
-          <a className="btn small primary nav-gh" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+      <header className="mobile-bar">
+        <div className="mobile-row">
+          <a className="logo" href="#top" dir="ltr">&gt;_ issa</a>
+          {controls}
         </div>
+        <nav className="mobile-nav">
+          {t.nav.map((label, i) => (
+            <a key={navIds[i]} className={active === navIds[i] ? 'active' : ''} href={`#${navIds[i]}`}>{label}</a>
+          ))}
+        </nav>
       </header>
 
-      <main id="top">
-        <section className="hero">
-          <p className="hero-kicker hero-anim"><span className="dot" />{t.kicker}</p>
-          <h1 className="hero-anim" dir="ltr" style={{ animationDelay: '.08s' }}>
-            <span className="prompt">&gt;_</span> <span className="grad">issa</span>
-          </h1>
-          <p key={role} className="typing role-fade">{t.roles[role]}</p>
-          <p className="hero-sub hero-anim" style={{ animationDelay: '.24s' }}>{t.heroSub}</p>
-          <div className="hero-cta hero-anim" style={{ animationDelay: '.32s' }}>
-            <a className="btn primary big magnetic" href="#projects">{t.seeWork}</a>
-            <a className="btn wa big magnetic" href={waLink(t.waHello)} target="_blank" rel="noreferrer"><WaIcon size={20} />{t.chatWa}</a>
-            <a className="btn big magnetic" href="#order">{t.orderBtn}</a>
+      <div className="layout" id="top">
+        <aside className="side">
+          <div className="side-top">
+            <div className="side-controls">{controls}</div>
+            <img className="avatar" src="https://github.com/abdulrhman4iss.png" alt="issa" />
+            <h1 dir="ltr"><span className="prompt">&gt;_</span> issa</h1>
+            <h2 className="side-title" dir="ltr">Laravel · Flutter · React</h2>
+            <p className="side-sub">{t.heroSub}</p>
+            <nav className="side-nav" aria-label="Sections">
+              {t.nav.map((label, i) => (
+                <a key={navIds[i]} className={active === navIds[i] ? 'active' : ''} href={`#${navIds[i]}`}>
+                  <span className="nav-line" /><span className="nav-text">{label}</span>
+                </a>
+              ))}
+            </nav>
           </div>
-          <div className="hero-stats glass hero-anim" style={{ animationDelay: '.4s' }}>
-            {t.heroStats.map(([a, b]) => <div key={a}><strong dir="ltr">{a}</strong><span>{b}</span></div>)}
+          <div className="side-bottom">
+            <a className="social" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GhIcon /></a>
+            <a className="social wa-social" href={waLink(t.waHello)} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WaIcon size={22} /></a>
+            <a className="btn small outline" href={GITHUB} target="_blank" rel="noreferrer">{t.ghPage}<Arrow /></a>
           </div>
-        </section>
+        </aside>
 
-        <div className="marquee" dir="ltr" aria-hidden="true"><div className="marquee-track">{[...skillItems.flat(),...skillItems.flat()].map((x,i)=><span key={i}>{x}<i>✦</i></span>)}</div></div>
+        <main className="content">
+          <section id="about" className="section">
+            <h3 className="sec-head">{t.aboutH}</h3>
+            <div className="prose reveal">{t.about.map((p, i) => <p key={i}>{p}</p>)}</div>
+          </section>
 
-        <section id="profile" className="section"><h2 className="reveal">{t.profileH}</h2><GitHubProfile t={t} /></section>
-
-        <section id="about" className="section">
-          <h2 className="reveal">{t.aboutH}</h2>
-          <div className="glass card reveal">{t.about.map((p, i) => <p key={i}>{p}</p>)}</div>
-        </section>
-
-        <section id="skills" className="section">
-          <h2 className="reveal">{t.skillsH}</h2>
-          <div className="grid skills-grid">
+          <section id="skills" className="section">
+            <h3 className="sec-head">{t.skillsH}</h3>
             {skillItems.map((items, i) => (
-              <div className="glass card reveal tilt" key={i} style={{ transitionDelay: `${i * 0.08}s` }}>
-                <h3>{t.skillGroups[i]}</h3>
+              <div className="skill-row reveal" key={i}>
+                <h4>{t.skillGroups[i]}</h4>
                 <div className="chips">{items.map((x) => <span className="chip" key={x} dir="ltr">{x}</span>)}</div>
               </div>
             ))}
-          </div>
-        </section>
+          </section>
 
-        <section id="projects" className="section">
-          <h2 className="reveal">{t.featuredH}</h2>
-          <div className="grid">
-            {t.featured.map((p, i) => (
-              <article className="glass card project reveal tilt" key={p.name} style={{ transitionDelay: `${i * 0.08}s` }}>
-                <p className="tag" dir="ltr">{p.tag}</p>
-                <h3>{p.name}</h3>
-                <p>{p.desc}</p>
-                {p.note && <p className="note">{p.note}</p>}
-                <div className="card-links">
-                  <a className="btn small primary" href={p.link} target="_blank" rel="noreferrer">{p.cta}</a>
-                  {p.extra && <a className="btn small" href={p.extra.link} target="_blank" rel="noreferrer">{p.extra.label}</a>}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section">
-          <h2 className="reveal">{t.allH} {live && <span className="live">{t.liveGh}</span>}</h2>
-          {!repos ? <p className="muted reveal">{t.loading}</p> : (
-            <div className="grid repos">
-              {repos.map((r, i) => (
-                <a className="glass card repo reveal tilt" key={r.id} href={r.html_url} target="_blank" rel="noreferrer" style={{ transitionDelay: `${(i % 6) * 0.06}s` }}>
-                  <h3 dir="ltr">{r.name}</h3>
-                  <p>{r.description || t.noDesc}</p>
-                  <p className="repo-meta">
-                    {r.language && <span className="chip" dir="ltr">{r.language}</span>}
-                  </p>
-                </a>
+          <section id="projects" className="section">
+            <h3 className="sec-head">{t.featuredH}</h3>
+            <ul className="project-list">
+              {t.featured.map((p) => (
+                <li key={p.name} className="reveal">
+                  <a className="project" href={p.link} target="_blank" rel="noreferrer">
+                    <h4>{p.name}<Arrow /></h4>
+                    <p>{p.desc}</p>
+                    {p.note && <p className="note">{p.note}</p>}
+                    <div className="chips">
+                      {p.tag.split(' · ').map((x) => <span className="chip" key={x} dir="ltr">{x}</span>)}
+                    </div>
+                  </a>
+                  {p.extra && <a className="extra-link" href={p.extra.link} target="_blank" rel="noreferrer">{p.extra.label}<Arrow /></a>}
+                </li>
               ))}
-            </div>
-          )}
-          <p className="muted reveal">{t.autoNote}</p>
-        </section>
+            </ul>
 
-        <section id="order" className="section">
-          <h2 className="reveal">{t.orderH}</h2>
-          <p className="section-sub reveal">{t.orderSub}</p>
-          <OrderForm t={t} />
-        </section>
+            <h3 className="sec-head sub">{t.allH} {live && <span className="live">{t.liveGh}</span>}</h3>
+            {!repos ? <p className="muted">{t.loading}</p> : (
+              <ul className="project-list compact">
+                {repos.map((r) => (
+                  <li key={r.id} className="reveal">
+                    <a className="project" href={r.html_url} target="_blank" rel="noreferrer">
+                      <h4 dir="ltr">{r.name}<Arrow /></h4>
+                      <p>{r.description || t.noDesc}</p>
+                      {r.language && <div className="chips"><span className="chip" dir="ltr">{r.language}</span></div>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="muted small">{t.autoNote}</p>
+          </section>
 
-        <section id="contact" className="section">
-          <h2 className="reveal">{t.contactH}</h2>
-          <div className="glass card reveal contact">
-            <p>{t.contactP}</p>
-            <div className="card-links">
+          <section id="order" className="section">
+            <h3 className="sec-head">{t.orderH}</h3>
+            <p className="prose reveal">{t.orderSub}</p>
+            <OrderForm t={t} />
+          </section>
+
+          <section id="contact" className="section">
+            <h3 className="sec-head">{t.contactH}</h3>
+            <p className="prose reveal">{t.contactP}</p>
+            <div className="card-links reveal">
               <a className="btn wa" href={waLink(t.waHello)} target="_blank" rel="noreferrer"><WaIcon size={19} />{t.waMe}</a>
-              <a className="btn" href={GITHUB} target="_blank" rel="noreferrer" dir="ltr">github.com/abdulrhman4iss</a>
+              <a className="btn outline" href={GITHUB} target="_blank" rel="noreferrer" dir="ltr"><GhIcon size={18} />github.com/abdulrhman4iss</a>
             </div>
-          </div>
-        </section>
-      </main>
+          </section>
 
-      <footer>
-        <span className="logo" dir="ltr">&gt;_ issa</span>
-        <span>© {new Date().getFullYear()} issa · Laravel · Flutter · React</span>
-      </footer>
+          <footer>
+            <span className="logo" dir="ltr">&gt;_ issa</span>
+            <span>© {new Date().getFullYear()} issa · Laravel · Flutter · React</span>
+          </footer>
+        </main>
+      </div>
 
       <a className="wa-float" href={waLink(t.waHello)} target="_blank" rel="noreferrer" aria-label="WhatsApp">
         <WaIcon size={30} />
