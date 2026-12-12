@@ -58,7 +58,7 @@ const T = {
       ] },
       { name: 'Guess Me — مين أنا؟', tag: 'Flutter · Party game · Arabic', desc: 'Heads Up-style party game with 140 characters: two teams, talk hints, phone tilt for correct or skip, sound and vibration, and a fully glassy design.', links: [
         { label: 'Code', href: `${GITHUB}/guess-me` },
-        { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.2/app-arm64-v8a-release.apk' },
+        { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.3/app-arm64-v8a-release.apk' },
       ] },
       { name: 'Student Management System', tag: 'Jakarta EE · GlassFish · MySQL', desc: 'University student management system with Admin and Employee roles: students, teachers, courses, enrollments, grades, GPA calculation and reports.', links: [{ label: 'Code', href: `${GITHUB}/StudentManagementSystem` }] },
     ],
@@ -112,7 +112,7 @@ const T = {
       ] },
       { name: 'مين أنا؟ — Guess Me', tag: 'Flutter · لعبة جماعية · عربي', desc: 'لعبة تخمين شخصيات جماعية فيها 140 شخصية: فريقان، تلميحات بالكلام، إمالة الجوال للصح والتخطي، صوت واهتزاز، وتصميم زجاجي كامل.', links: [
         { label: 'الكود', href: `${GITHUB}/guess-me` },
-        { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.2/app-arm64-v8a-release.apk' },
+        { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.3/app-arm64-v8a-release.apk' },
       ] },
       { name: 'نظام إدارة الطلاب — Student Management', tag: 'Jakarta EE · GlassFish · MySQL', desc: 'نظام جامعي لإدارة الطلاب بصلاحيات مدير وموظف: طلاب ومعلمون ومقررات وتسجيل ودرجات وحساب المعدل وتقارير.', links: [{ label: 'الكود', href: `${GITHUB}/StudentManagementSystem` }] },
     ],
