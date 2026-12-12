@@ -56,6 +56,11 @@ const T = {
         { label: 'Code', href: `${GITHUB}/clinic` },
         { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/clinic/releases/download/v1.0.0/app-arm64-v8a-release.apk' },
       ] },
+      { name: 'Guess Me — مين أنا؟', tag: 'Flutter · Party game · Arabic', desc: 'Heads Up-style party game with 140 characters: two teams, talk hints, phone tilt for correct or skip, sound and vibration, and a fully glassy design.', links: [
+        { label: 'Code', href: `${GITHUB}/guess-me` },
+        { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.2/app-arm64-v8a-release.apk' },
+      ] },
+      { name: 'Student Management System', tag: 'Jakarta EE · GlassFish · MySQL', desc: 'University student management system with Admin and Employee roles: students, teachers, courses, enrollments, grades, GPA calculation and reports.', links: [{ label: 'Code', href: `${GITHUB}/StudentManagementSystem` }] },
     ],
   },
   ar: {
@@ -105,6 +110,11 @@ const T = {
         { label: 'الكود', href: `${GITHUB}/clinic` },
         { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/clinic/releases/download/v1.0.0/app-arm64-v8a-release.apk' },
       ] },
+      { name: 'مين أنا؟ — Guess Me', tag: 'Flutter · لعبة جماعية · عربي', desc: 'لعبة تخمين شخصيات جماعية فيها 140 شخصية: فريقان، تلميحات بالكلام، إمالة الجوال للصح والتخطي، صوت واهتزاز، وتصميم زجاجي كامل.', links: [
+        { label: 'الكود', href: `${GITHUB}/guess-me` },
+        { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.2/app-arm64-v8a-release.apk' },
+      ] },
+      { name: 'نظام إدارة الطلاب — Student Management', tag: 'Jakarta EE · GlassFish · MySQL', desc: 'نظام جامعي لإدارة الطلاب بصلاحيات مدير وموظف: طلاب ومعلمون ومقررات وتسجيل ودرجات وحساب المعدل وتقارير.', links: [{ label: 'الكود', href: `${GITHUB}/StudentManagementSystem` }] },
     ],
   },
 }
@@ -113,6 +123,8 @@ const fallbackRepos = [
   { id: 1, name: 'OUDDA-Asset-Management-System', description: 'Smart asset management with QR codes — Laravel, PHP, MySQL.', language: 'PHP', html_url: `${GITHUB}/OUDDA-Asset-Management-System` },
   { id: 2, name: 'daftar-debts', description: 'Offline Arabic debt-notebook app for grocery shops — Flutter.', language: 'Dart', html_url: `${GITHUB}/daftar-debts` },
   { id: 3, name: 'clinic', description: 'Flutter clinic app.', language: 'Dart', html_url: `${GITHUB}/clinic` },
+  { id: 4, name: 'guess-me', description: 'Heads Up-style Flutter party game «مين أنا؟» — 140 characters, two teams, phone tilt.', language: 'Dart', html_url: `${GITHUB}/guess-me` },
+  { id: 5, name: 'StudentManagementSystem', description: 'Jakarta EE student management system — Admin/Employee roles, grades, GPA, reports.', language: 'Java', html_url: `${GITHUB}/StudentManagementSystem` },
 ]
 
 const skillItems = [
