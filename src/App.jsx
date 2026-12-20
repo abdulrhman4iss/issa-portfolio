@@ -432,11 +432,16 @@ export default function App() {
           <div className="side-top">
             <div className="side-controls">{controls}</div>
             <TiltHero>
+              <span className="hero-ghost" aria-hidden="true" dir="ltr">ISSA</span>
               <img className="avatar" src="https://github.com/abdulrhman4iss.png" alt="issa" draggable="false" />
               <h1 dir="ltr"><span className="prompt">&gt;_</span> issa</h1>
             </TiltHero>
             <h2 className="side-title" dir="ltr">Laravel · Flutter · React</h2>
             <p className="side-sub">{t.heroSub}</p>
+            <div className="hero-cta">
+              <a className="btn primary" href="#order">{t.orderBtn}<Arrow /></a>
+              <a className="btn outline" href="#projects">{t.seeWork}</a>
+            </div>
             <SlidingNav className="side-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" side />
           </div>
           <div className="side-bottom">
@@ -448,12 +453,12 @@ export default function App() {
 
         <main className="content">
           <section id="about" className="section">
-            <h3 className="sec-head">{t.aboutH}</h3>
+            <h3 className="sec-head"><span className="sec-num" dir="ltr">01</span>{t.aboutH}</h3>
             <div className="prose reveal">{t.about.map((p, i) => <p key={i}>{p}</p>)}</div>
           </section>
 
           <section id="skills" className="section">
-            <h3 className="sec-head">{t.skillsH}</h3>
+            <h3 className="sec-head"><span className="sec-num" dir="ltr">02</span>{t.skillsH}</h3>
             {skillItems.map((items, i) => (
               <div className="skill-row reveal" key={i}>
                 <h4>{t.skillGroups[i]}</h4>
@@ -463,11 +468,12 @@ export default function App() {
           </section>
 
           <section id="projects" className="section">
-            <h3 className="sec-head">{t.featuredH}</h3>
+            <h3 className="sec-head"><span className="sec-num" dir="ltr">03</span>{t.featuredH}</h3>
             <ul className="project-list">
-              {t.featured.map((p) => (
+              {t.featured.map((p, i) => (
                 <li key={p.name} className="reveal">
                   <article className="project">
+                    <span className="proj-num" aria-hidden="true" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
                     <h4>{p.name}</h4>
                     <p>{p.desc}</p>
                     <div className="chips">
@@ -505,13 +511,13 @@ export default function App() {
           </section>
 
           <section id="order" className="section">
-            <h3 className="sec-head">{t.orderH}</h3>
+            <h3 className="sec-head"><span className="sec-num" dir="ltr">04</span>{t.orderH}</h3>
             <p className="prose reveal">{t.orderSub}</p>
             <OrderForm t={t} />
           </section>
 
           <section id="contact" className="section">
-            <h3 className="sec-head">{t.contactH}</h3>
+            <h3 className="sec-head"><span className="sec-num" dir="ltr">05</span>{t.contactH}</h3>
             <p className="prose reveal">{t.contactP}</p>
             <div className="card-links reveal">
               <a className="btn wa" href={waLink(t.waHello)} target="_blank" rel="noreferrer"><WaIcon size={20} />{t.waMe}</a>
