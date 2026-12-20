@@ -10,11 +10,11 @@ const WaIcon = ({ size = 20 }) => (
 
 const T = {
   en: {
-    dir: 'ltr', nav: ['About', 'Skills', 'Projects', 'Order', 'Contact'],
+    dir: 'ltr', nav: ['About', 'Skills', 'Projects', 'Start a project'],
     kicker: 'Software Developer · Laravel · Flutter · React',
     roles: ['I build management systems.', 'I build Flutter apps people love.', 'I craft modern React interfaces.', 'I turn ideas into real products.'],
     heroSub: 'Polished, fast and made for real people — systems, mobile apps and web experiences with a glassy modern touch.',
-    seeWork: 'See my work', chatWa: 'Chat on WhatsApp', orderBtn: 'Order a project',
+    seeWork: 'See my work', chatWa: 'Chat on WhatsApp', orderBtn: 'Start a project',
     heroStats: [['Laravel', 'Systems & APIs'], ['Flutter', 'Android apps'], ['React', 'Modern web UI']],
     profileH: 'My GitHub profile', profileTag: 'GitHub profile', live: '● live',
     ghPage: 'View GitHub',
@@ -23,23 +23,21 @@ const T = {
     about: [
       <>I'm <strong>issa</strong> (aboodissa on GitHub), a developer focused on <strong>Laravel, Flutter and React</strong>. I care about interfaces that look professional and feel smooth — glassy, modern and easy for anyone to use.</>,
       <>My work is practical and people-facing: an asset-management system with QR codes, a clinic app, a student app my classmates use to download course files their doctors upload, and an offline Arabic debt-notebook app built for a grocery shop owner.</>,
-      <>Need a website, an app or a system for your business? Look at the work below, then <a href="#order">order your project</a> — I'll reply on WhatsApp.</>,
+      <>Need a website, an app or a system for your business? Look at the work below, then <a href="#order">start a project</a> — I'll reply on WhatsApp.</>,
     ],
     skillsH: 'Skills',
     skillGroups: ['Backend', 'Mobile', 'Frontend', 'Tools'],
     featuredH: 'Featured projects', allH: 'All GitHub projects', liveGh: '● live from GitHub',
     loading: 'Loading projects from GitHub…', noDesc: 'No description yet.',
     autoNote: 'This list updates automatically whenever I publish a new project on GitHub.',
-    orderH: 'Order a project',
-    orderSub: 'Tell me what you need and send it straight to my WhatsApp. Websites, apps and management systems — built polished and on time.',
+    orderH: 'Start a project',
+    orderSub: 'Tell me what you need and send it straight to my WhatsApp — or message me directly if you want to ask first. Websites, apps and management systems, built polished and on time.',
     fName: 'Your name', fNamePh: 'e.g. Ahmed', fType: 'Project type',
     types: ['Website', 'Mobile app', 'Management system', 'Other'],
     fBudget: 'Budget', optional: '(optional)', fBudgetPh: 'e.g. $300',
     fDetails: 'Project details', fDetailsPh: 'Tell me about your project: what should it do, who will use it, any deadline?',
     fSend: 'Send order via WhatsApp',
     fNote: 'This opens WhatsApp with your order ready to send — no account or payment needed here.',
-    contactH: 'Contact',
-    contactP: 'The fastest way to reach me is WhatsApp. You can also explore all my code on GitHub.',
     waMe: 'WhatsApp me',
     waHello: 'Hello issa 👋 I saw your portfolio and I would like to discuss a project.',
     orderMsg: (f) => ['Hello issa 👋 I would like to order a project.', '', `Name: ${f.name || '-'}`, `Project type: ${f.type}`, f.budget ? `Budget: ${f.budget}` : null, '', 'Details:', f.details || '-'].filter(Boolean).join('\n'),
@@ -64,11 +62,11 @@ const T = {
     ],
   },
   ar: {
-    dir: 'rtl', nav: ['عني', 'مهاراتي', 'مشاريعي', 'اطلب مشروعك', 'تواصل'],
+    dir: 'rtl', nav: ['عني', 'مهاراتي', 'مشاريعي', 'ابدأ مشروعك'],
     kicker: 'مطوّر برمجيات · Laravel · Flutter · React',
     roles: ['أبني أنظمة إدارة احترافية.', 'أبني تطبيقات Flutter يحبها الناس.', 'أصمّم واجهات React عصرية.', 'أحوّل الأفكار إلى منتجات حقيقية.'],
     heroSub: 'أعمال مصقولة وسريعة ومصنوعة لناس حقيقيين — أنظمة وتطبيقات جوال ومواقع بلمسة زجاجية عصرية.',
-    seeWork: 'شاهد أعمالي', chatWa: 'كلّمني واتساب', orderBtn: 'اطلب مشروعك',
+    seeWork: 'شاهد أعمالي', chatWa: 'كلّمني واتساب', orderBtn: 'ابدأ مشروعك',
     heroStats: [['Laravel', 'أنظمة وواجهات برمجية'], ['Flutter', 'تطبيقات أندرويد'], ['React', 'واجهات ويب عصرية']],
     profileH: 'بروفايلي على GitHub', profileTag: 'بروفايل GitHub', live: '● مباشر',
     ghPage: 'عرض GitHub',
@@ -77,23 +75,21 @@ const T = {
     about: [
       <>أنا <strong>issa</strong> ‏(aboodissa على GitHub)، مطوّر متخصص في <strong>Laravel وFlutter وReact</strong>. أهتم بواجهات تبدو احترافية وتتحرك بسلاسة — زجاجية وعصرية وسهلة على أي مستخدم.</>,
       <>أعمالي عملية وقريبة من الناس: نظام إدارة أصول برموز QR، وتطبيق عيادة، وتطبيق طلاب يستخدمه زملائي لتنزيل ملفات المواد التي يرفعها الدكاترة، وتطبيق دفتر ديون عربي يعمل بدون إنترنت صُنع لصاحب بقالة.</>,
-      <>تحتاج موقعًا أو تطبيقًا أو نظامًا لعملك؟ شاهد الأعمال بالأسفل ثم <a href="#order">اطلب مشروعك</a> — وسأرد عليك على واتساب.</>,
+      <>تحتاج موقعًا أو تطبيقًا أو نظامًا لعملك؟ شاهد الأعمال بالأسفل ثم <a href="#order">ابدأ مشروعك</a> — وسأرد عليك على واتساب.</>,
     ],
     skillsH: 'مهاراتي',
     skillGroups: ['الخادم والأنظمة', 'تطبيقات الجوال', 'الواجهات', 'الأدوات'],
     featuredH: 'مشاريع مميزة', allH: 'كل مشاريع GitHub', liveGh: '● مباشر من GitHub',
     loading: 'جارٍ تحميل المشاريع من GitHub…', noDesc: 'لا يوجد وصف بعد.',
     autoNote: 'هذه القائمة تتحدث تلقائيًا كلما نشرت مشروعًا جديدًا على GitHub.',
-    orderH: 'اطلب مشروعك',
-    orderSub: 'اكتب ما تحتاجه وأرسله مباشرة إلى واتسابي. مواقع وتطبيقات وأنظمة إدارة — بجودة عالية وفي وقتها.',
+    orderH: 'ابدأ مشروعك',
+    orderSub: 'اكتب ما تحتاجه وأرسله مباشرة إلى واتسابي، أو راسلني مباشرة إن أردت الاستفسار أولًا. مواقع وتطبيقات وأنظمة إدارة — بجودة عالية وفي وقتها.',
     fName: 'اسمك', fNamePh: 'مثال: أحمد', fType: 'نوع المشروع',
     types: ['موقع', 'تطبيق جوال', 'نظام إدارة', 'أخرى'],
     fBudget: 'الميزانية', optional: '(اختياري)', fBudgetPh: 'مثال: 300$',
     fDetails: 'تفاصيل المشروع', fDetailsPh: 'احكِ لي عن مشروعك: ماذا سيفعل؟ من سيستخدمه؟ هل يوجد موعد نهائي؟',
     fSend: 'أرسل الطلب عبر واتساب',
     fNote: 'سيُفتح واتساب وطلبك جاهز للإرسال — بدون حساب أو دفع هنا.',
-    contactH: 'تواصل معي',
-    contactP: 'أسرع طريقة للوصول إليّ هي واتساب، ويمكنك أيضًا تصفح كل أكوادي على GitHub.',
     waMe: 'راسلني واتساب',
     waHello: 'مرحبًا issa 👋 شاهدت موقعك وأريد مناقشة مشروع.',
     orderMsg: (f) => ['مرحبًا issa 👋 أريد طلب مشروع.', '', `الاسم: ${f.name || '-'}`, `نوع المشروع: ${f.type}`, f.budget ? `الميزانية: ${f.budget}` : null, '', 'التفاصيل:', f.details || '-'].filter(Boolean).join('\n'),
@@ -373,7 +369,7 @@ export default function App() {
       (es) => es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }),
       { rootMargin: '-30% 0px -60% 0px' }
     )
-    ;['about', 'skills', 'projects', 'order', 'contact'].forEach((id) => {
+    ;['about', 'skills', 'projects', 'order'].forEach((id) => {
       const el = document.getElementById(id); if (el) io.observe(el)
     })
     return () => io.disconnect()
@@ -402,7 +398,7 @@ export default function App() {
       .catch(() => setRepos(fallbackRepos))
   }, [])
 
-  const navIds = ['about', 'skills', 'projects', 'order', 'contact']
+  const navIds = ['about', 'skills', 'projects', 'order']
   const controls = (
     <div className="controls">
       <div className="lang-switch" role="group" aria-label="Language">
@@ -514,11 +510,6 @@ export default function App() {
             <h3 className="sec-head"><span className="sec-num" dir="ltr">04</span>{t.orderH}</h3>
             <p className="prose reveal">{t.orderSub}</p>
             <OrderForm t={t} />
-          </section>
-
-          <section id="contact" className="section">
-            <h3 className="sec-head"><span className="sec-num" dir="ltr">05</span>{t.contactH}</h3>
-            <p className="prose reveal">{t.contactP}</p>
             <div className="card-links reveal">
               <a className="btn wa" href={waLink(t.waHello)} target="_blank" rel="noreferrer"><WaIcon size={20} />{t.waMe}</a>
               <a className="btn outline" href={GITHUB} target="_blank" rel="noreferrer" dir="ltr"><GhIcon size={20} />github.com/abdulrhman4iss</a>
