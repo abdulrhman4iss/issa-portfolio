@@ -175,28 +175,45 @@ function useReveal(dep) {
 }
 
 /* One glass pill that slides itself to the active item (mobile bar + side nav) */
-function SlidingNav({ className, labels, ids, active, onPick, ariaLabel, side = false }) {
+function SlidingNav({ className, labels, ids, active, onPick, ariaLabel, side = false, dir }) {
   const navRef = useRef(null)
   const [box, setBox] = useState(null)
   const [ready, setReady] = useState(false)
+  const prevDir = useRef(dir)
 
   useLayoutEffect(() => {
     const nav = navRef.current
     if (!nav) return
+    // On a language switch the whole row mirrors: snap the pill to the
+    // active item instead of sliding it across from the old direction.
+    const snapped = prevDir.current !== dir
+    prevDir.current = dir
+    if (snapped) setReady(false)
+    let raf = 0
     const measure = () => {
       const el = nav.querySelector('a.active')
       if (!el || !el.offsetWidth) return
-      setBox({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight })
-      requestAnimationFrame(() => setReady(true))
+      // Rect-based position: correct in RTL and LTR alike, and after the
+      // dir flip has reflowed the row (offsetLeft alone was measured
+      // before the flip and left the pill over the wrong item).
+      const nr = nav.getBoundingClientRect()
+      const er = el.getBoundingClientRect()
+      setBox({ x: er.left - nr.left, y: er.top - nr.top, w: er.width, h: er.height })
+      raf = requestAnimationFrame(() => requestAnimationFrame(() => setReady(true)))
     }
     measure()
+    // Re-measure once the browser has painted the mirrored layout and
+    // once fonts settle, so the pill never keeps pre-switch geometry.
+    raf = requestAnimationFrame(measure)
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    if (ro) { ro.observe(nav); nav.querySelectorAll('a').forEach((a) => ro.observe(a)) }
     addEventListener('resize', measure)
     if (document.fonts?.ready) document.fonts.ready.then(measure)
-    return () => removeEventListener('resize', measure)
-  }, [active, labels])
+    return () => { cancelAnimationFrame(raf); if (ro) ro.disconnect(); removeEventListener('resize', measure) }
+  }, [active, labels, dir])
 
   return (
-    <nav ref={navRef} className={className} aria-label={ariaLabel}>
+    <nav ref={navRef} className={className} aria-label={ariaLabel} dir={dir}>
       <span
         className={`nav-indicator${ready ? ' ready' : ''}`}
         aria-hidden="true"
@@ -358,7 +375,9 @@ export default function App() {
   useReveal(repos)
 
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('issa-theme', theme) }, [theme])
-  useEffect(() => {
+  // Layout effect: flip lang/dir before paint so the header never
+  // renders one frame in the old direction with the new labels.
+  useLayoutEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.dir = t.dir
     localStorage.setItem('issa-lang', lang)
@@ -420,7 +439,7 @@ export default function App() {
           <a className="logo" href="#top" dir="ltr">&gt;_ issa</a>
           {controls}
         </div>
-        <SlidingNav className="mobile-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" />
+        <SlidingNav className="mobile-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" dir={t.dir} />
       </header>
 
       <div className="layout" id="top">
@@ -438,7 +457,7 @@ export default function App() {
               <a className="btn primary" href="#order">{t.orderBtn}<Arrow /></a>
               <a className="btn outline" href="#projects">{t.seeWork}</a>
             </div>
-            <SlidingNav className="side-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" side />
+            <SlidingNav className="side-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" side dir={t.dir} />
           </div>
           <div className="side-bottom">
             <a className="social gh-social" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GhIcon size={26} /></a>

@@ -353,3 +353,17 @@ html[lang=ar] .chip{letter-spacing:0}
 .copy-input{border-radius:4px}
 footer{border-top:1px solid var(--line)}
 .compact .project{padding-inline-end:4px}
+
+/* ===== Header language-switch fix (2026-12-20) =====
+   English labels are wider than Arabic ones, so the mobile nav used
+   to wrap "Start a project" onto a second row and the sticky header
+   jumped taller on switch. Keep all four items on one row in both
+   languages with fluid size/padding; identity unchanged (black/white,
+   glass sliding pill). */
+.mobile-nav{flex-wrap:nowrap;gap:4px}
+.mobile-nav a{flex:1 1 auto;min-width:0;text-align:center;
+  padding:5px clamp(6px,2.4vw,13px);
+  font-size:clamp(.74rem,3.55vw,.88rem)}
+@media(max-width:380px){
+  .mobile-nav a{font-size:clamp(.7rem,3.45vw,.8rem);padding-inline:5px}
+}
