@@ -1,31 +1,29 @@
 # >_ issa — Portfolio
 
-Personal portfolio website for **issa** (aboodissa), a software developer specializing in **Laravel, Flutter and React**.
+Personal portfolio for **Abdulrahman Issa (issa)**, a Laravel & Flutter developer building practical systems and mobile apps, with modern React interfaces.
 
-- Dark glassmorphism design, single page, fully responsive
-- Featured projects: OUDDA Asset Management System, Daftar Debts, IT Academic, Clinic
-- All public GitHub projects are fetched live from the GitHub API at runtime, so the list updates automatically when a new project is published (with a static fallback if the API is unreachable)
-- "Order a project" form that opens WhatsApp with a ready-made order message, plus a floating WhatsApp button
+**Live:** https://issa-portfolio-eight.vercel.app  
+**GitHub:** https://github.com/abdulrhman4iss
+
+## Highlights
+- Pure black/white glass design, Arabic/English, fully responsive
+- Numbered editorial project showcase with live/download links
+- Finger-interactive logo and skills
+- “Start a project” form that opens WhatsApp with a ready-made request
+- Public GitHub projects fetched live from the GitHub API, with a static fallback
 
 ## Tech
+React · Vite · JavaScript · CSS
 
-React + Vite, plain CSS (no heavy libraries).
-
-## Develop
-
+## Run locally
 ```bash
 npm install
 npm run dev
 ```
 
-## Build & deploy
-
+## Build
 ```bash
-npm run build   # output in dist/, base path /issa-portfolio/ for GitHub Pages
+npm run build
 ```
-
-Live (after GitHub Pages deploy): https://abdulrhman4iss.github.io/issa-portfolio/
-
-GitHub: https://github.com/abdulrhman4iss
 
 © issa
