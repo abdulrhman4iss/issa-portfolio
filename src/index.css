@@ -384,3 +384,58 @@ body{background:var(--bg)}
 .section{padding-top:32px}
 .sec-head{margin-bottom:16px}
 .project p{max-width:62ch}
+
+/* ===== Motion pass (2026-12-26, TikTok @shaker.ameen / MotionSites) =====
+   Professional animated design instead of the repeated purple AI look.
+   Preserved identity: pure black/white, glass nav pill + social icons,
+   sliding nav, tilt logo, draggable chips, AR/EN, WhatsApp flow,
+   no glow, no gradient. Added motion only: hero entrance choreography,
+   marquee band, scroll progress line, staggered reveals, underline
+   sweep on project titles. All disabled under prefers-reduced-motion. */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;
+  background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+[dir=rtl] .scroll-progress{transform-origin:100% 50%}
+
+@keyframes hero-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes ghost-slide{from{opacity:0;transform:translateX(-4%)}to{opacity:.55;transform:none}}
+@keyframes avatar-reveal{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.hero-ghost{animation:ghost-slide 1.1s var(--ease) both}
+.avatar{animation:avatar-reveal .9s var(--ease) .15s both}
+.side h1{animation:hero-rise .8s var(--ease) .3s both}
+.side-title{animation:hero-rise .8s var(--ease) .45s both}
+.side-sub{animation:hero-rise .8s var(--ease) .55s both}
+.hero-cta{animation:hero-rise .8s var(--ease) .65s both}
+.side-nav,.side-bottom{animation:hero-rise .8s var(--ease) .8s both}
+
+.marquee{margin-top:26px;border-block:1px solid var(--line);overflow:hidden;
+  padding:9px 0;animation:hero-rise .8s var(--ease) .75s both;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee-move 22s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-half{display:flex;flex:none}
+.marquee-item{display:inline-flex;align-items:center;gap:18px;padding-inline-end:18px;
+  font-family:"Space Grotesk",Inter,sans-serif;font-size:.82rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--head);white-space:nowrap}
+.marquee-dot{font-size:.6rem;color:var(--muted)}
+@keyframes marquee-move{to{transform:translateX(-50%)}}
+
+/* Staggered, deeper reveals (delay set per batch in useReveal) */
+.reveal{transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.in{transform:none}
+
+/* Project title underline sweep + number already fills on hover */
+.project h4{position:relative;width:max-content;max-width:100%}
+.project h4::after{content:"";position:absolute;bottom:-3px;inset-inline-start:0;
+  height:2px;width:100%;background:var(--accent);transform:scaleX(0);
+  transform-origin:0 50%;transition:transform .45s var(--ease)}
+[dir=rtl] .project h4::after{transform-origin:100% 50%}
+.project:hover h4::after{transform:scaleX(1)}
+.project{transition:background var(--t),padding-inline-start .35s var(--ease)}
+
+@media(prefers-reduced-motion:reduce){
+  .scroll-progress{display:none}
+  .hero-ghost,.avatar,.side h1,.side-title,.side-sub,.hero-cta,
+  .side-nav,.side-bottom,.marquee,.marquee-track{animation:none!important}
+  .reveal{transition:none!important;transition-delay:0ms!important}
+}

@@ -166,7 +166,10 @@ function useReveal(dep) {
     const els = document.querySelectorAll('.reveal:not(.in)')
     if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return }
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }),
+      (entries) => entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        e.target.style.transitionDelay = `${Math.min(i, 6) * 70}ms`
+        e.target.classList.add('in'); io.unobserve(e.target)
+      }),
       { threshold: 0.01, rootMargin: '0px 0px 12% 0px' }
     )
     els.forEach((el) => io.observe(el))
@@ -236,6 +239,44 @@ function SlidingNav({ className, labels, ids, active, onPick, ariaLabel, side = 
 
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* MotionSites-style touches (TikTok @shaker.ameen): a thin scroll
+   progress line and an infinite marquee band — black/white only,
+   no purple AI look, paused for reduced-motion users. */
+function ScrollProgress() {
+  const ref = useRef(null)
+  useEffect(() => {
+    let raf = 0
+    const paint = () => {
+      raf = 0
+      const max = document.documentElement.scrollHeight - innerHeight
+      const p = max > 0 ? Math.min(1, scrollY / max) : 0
+      if (ref.current) ref.current.style.transform = `scaleX(${p})`
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint) }
+    paint()
+    addEventListener('scroll', onScroll, { passive: true })
+    addEventListener('resize', onScroll)
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf) }
+  }, [])
+  return <div ref={ref} className="scroll-progress" aria-hidden="true" />
+}
+
+function Marquee() {
+  const words = ['Laravel', 'Flutter', 'React', 'Systems', 'Mobile Apps', 'Web UI']
+  const row = [...words, ...words]
+  return (
+    <div className="marquee" aria-hidden="true" dir="ltr">
+      <div className="marquee-track">
+        {[0, 1].map((half) => (
+          <span className="marquee-half" key={half}>
+            {row.map((w, i) => <span className="marquee-item" key={i}>{w}<span className="marquee-dot">✦</span></span>)}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 /* Logo + avatar tilt/parallax following finger or cursor, springing back on release */
 function TiltHero({ children }) {
@@ -432,6 +473,7 @@ export default function App() {
 
   return (
     <>
+      <ScrollProgress />
       <div id="spotlight" aria-hidden="true" />
 
       <header className="mobile-bar">
@@ -457,6 +499,7 @@ export default function App() {
               <a className="btn primary" href="#order">{t.orderBtn}<Arrow /></a>
               <a className="btn outline" href="#projects">{t.seeWork}</a>
             </div>
+            <Marquee />
             <SlidingNav className="side-nav" labels={t.nav} ids={navIds} active={active} onPick={setActive} ariaLabel="Sections" side dir={t.dir} />
           </div>
           <div className="side-bottom">
