@@ -43,18 +43,18 @@ const T = {
     orderMsg: (f) => ['Hello issa 👋 I would like to order a project.', '', `Name: ${f.name || '-'}`, `Project type: ${f.type}`, f.budget ? `Budget: ${f.budget}` : null, '', 'Details:', f.details || '-'].filter(Boolean).join('\n'),
     copyLink: 'Copy link', copied: 'Copied!',
     featured: [
-      { name: 'OUDDA Asset Management System', tag: 'Laravel · PHP · MySQL', desc: 'Smart asset & equipment management system with QR codes, inventory, borrowing, returns, maintenance tracking and full history.', links: [{ label: 'Code', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
-      { name: 'Daftar Debts — دفتر الديون', tag: 'Flutter · Offline-first · Arabic', desc: 'A light, modern Arabic debt-notebook app for grocery shop owners. Works fully offline, customer statements as text or PDF, reports, dark mode and in-app updates.', links: [
+      { name: 'OUDDA Asset Management System', tag: 'Laravel · PHP · MySQL', desc: 'Asset and equipment management with QR codes: inventory, borrowing, returns, maintenance and full history.', links: [{ label: 'Code', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
+      { name: 'Daftar Debts — دفتر الديون', tag: 'Flutter · Offline-first · Arabic', desc: 'Arabic debt notebook for grocery shops. Works offline, with customer statements as text or PDF, reports and dark mode.', links: [
         { label: 'Code', href: `${GITHUB}/daftar-debts` },
         { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/daftar-debts/releases/download/v0.2.3/app-arm64-v8a-release.apk' },
         { label: 'Live web preview', href: 'https://abdulrhman4iss.github.io/daftar-debts/' },
       ] },
       { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'Student app used by my classmates: doctors upload course files, students search and download them. Firebase/NoSQL for data, Supabase Storage for files.', note: 'Copy the link and paste it into Chrome to download — faster and more reliable.', copyHref: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk' },
-      { name: 'Clinic', tag: 'Flutter · Dart', desc: 'A Flutter clinic app with a clean, practical interface for everyday clinic workflows.', links: [
+      { name: 'Clinic', tag: 'Flutter · Dart', desc: 'Flutter clinic app for everyday clinic workflows.', links: [
         { label: 'Code', href: `${GITHUB}/clinic` },
         { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/clinic/releases/download/v1.0.0/app-arm64-v8a-release.apk' },
       ] },
-      { name: 'Guess Me — مين أنا؟', tag: 'Flutter · Party game · Arabic', desc: 'Heads Up-style party game with 140 characters: two teams, talk hints, phone tilt for correct or skip, sound and vibration, and a fully glassy design.', links: [
+      { name: 'Guess Me — مين أنا؟', tag: 'Flutter · Party game · Arabic', desc: 'Heads Up-style party game with 140 characters: two teams, talk hints, phone tilt for correct or skip, sound and vibration.', links: [
         { label: 'Code', href: `${GITHUB}/guess-me` },
         { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.3/app-arm64-v8a-release.apk' },
       ] },
@@ -95,18 +95,18 @@ const T = {
     orderMsg: (f) => ['مرحبًا issa 👋 أريد طلب مشروع.', '', `الاسم: ${f.name || '-'}`, `نوع المشروع: ${f.type}`, f.budget ? `الميزانية: ${f.budget}` : null, '', 'التفاصيل:', f.details || '-'].filter(Boolean).join('\n'),
     copyLink: 'انسخ الرابط', copied: 'تم النسخ!',
     featured: [
-      { name: 'OUDDA — نظام إدارة الأصول', tag: 'Laravel · PHP · MySQL', desc: 'نظام ذكي لإدارة الأصول والمعدات برموز QR: جرد واستعارة وإرجاع وتتبع صيانة وسجل كامل.', links: [{ label: 'الكود', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
-      { name: 'دفتر الديون — Daftar Debts', tag: 'Flutter · بدون إنترنت · عربي', desc: 'تطبيق دفتر ديون عربي خفيف وعصري لأصحاب البقالات. يعمل بالكامل بدون إنترنت، كشوف حساب نصية وPDF، تقارير، وضع ليلي وتحديثات داخل التطبيق.', links: [
+      { name: 'OUDDA — نظام إدارة الأصول', tag: 'Laravel · PHP · MySQL', desc: 'إدارة الأصول والمعدات برموز QR: جرد واستعارة وإرجاع وصيانة وسجل كامل.', links: [{ label: 'الكود', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
+      { name: 'دفتر الديون — Daftar Debts', tag: 'Flutter · بدون إنترنت · عربي', desc: 'دفتر ديون عربي لأصحاب البقالات. يعمل بدون إنترنت، مع كشوف حساب نصية وPDF وتقارير ووضع ليلي.', links: [
         { label: 'الكود', href: `${GITHUB}/daftar-debts` },
         { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/daftar-debts/releases/download/v0.2.3/app-arm64-v8a-release.apk' },
         { label: 'معاينة ويب', href: 'https://abdulrhman4iss.github.io/daftar-debts/' },
       ] },
       { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'تطبيق طلاب يستخدمه زملائي: الدكاترة يرفعون ملفات المواد والطلاب يبحثون وينزّلونها. Firebase/NoSQL للبيانات وSupabase Storage للملفات.', note: 'انسخ الرابط والصقه في Chrome للتنزيل — أسرع وأكثر موثوقية.', copyHref: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk' },
-      { name: 'Clinic — تطبيق عيادة', tag: 'Flutter · Dart', desc: 'تطبيق عيادة بـFlutter بواجهة نظيفة وعملية لسير العمل اليومي في العيادات.', links: [
+      { name: 'Clinic — تطبيق عيادة', tag: 'Flutter · Dart', desc: 'تطبيق عيادة بـFlutter لسير العمل اليومي في العيادات.', links: [
         { label: 'الكود', href: `${GITHUB}/clinic` },
         { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/clinic/releases/download/v1.0.0/app-arm64-v8a-release.apk' },
       ] },
-      { name: 'مين أنا؟ — Guess Me', tag: 'Flutter · لعبة جماعية · عربي', desc: 'لعبة تخمين شخصيات جماعية فيها 140 شخصية: فريقان، تلميحات بالكلام، إمالة الجوال للصح والتخطي، صوت واهتزاز، وتصميم زجاجي كامل.', links: [
+      { name: 'مين أنا؟ — Guess Me', tag: 'Flutter · لعبة جماعية · عربي', desc: 'لعبة تخمين شخصيات جماعية فيها 140 شخصية: فريقان، تلميحات بالكلام، إمالة الجوال للصح والتخطي، صوت واهتزاز.', links: [
         { label: 'الكود', href: `${GITHUB}/guess-me` },
         { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.3/app-arm64-v8a-release.apk' },
       ] },
