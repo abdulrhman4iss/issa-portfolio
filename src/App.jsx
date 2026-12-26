@@ -41,7 +41,7 @@ const T = {
     waMe: 'WhatsApp me',
     waHello: 'Hello issa 👋 I saw your portfolio and I would like to discuss a project.',
     orderMsg: (f) => ['Hello issa 👋 I would like to order a project.', '', `Name: ${f.name || '-'}`, `Project type: ${f.type}`, f.budget ? `Budget: ${f.budget}` : null, '', 'Details:', f.details || '-'].filter(Boolean).join('\n'),
-    copyLink: 'Copy link', copied: 'Copied!', sceneBtn: 'Colors', sceneNames: ['Black & white','Aurora glass','Sunset glass','Ocean glass','Bloom glass'],
+    copyLink: 'Copy link', copied: 'Copied!',
     featured: [
       { name: 'OUDDA Asset Management System', tag: 'Laravel · PHP · MySQL', desc: 'Asset and equipment management with QR codes: inventory, borrowing, returns, maintenance and full history.', links: [{ label: 'Code', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
       { name: 'Daftar Debts — دفتر الديون', tag: 'Flutter · Offline-first · Arabic', desc: 'Arabic debt notebook for grocery shops. Works offline, with customer statements as text or PDF, reports and dark mode.', links: [
@@ -93,7 +93,7 @@ const T = {
     waMe: 'راسلني واتساب',
     waHello: 'مرحبًا issa 👋 شاهدت موقعك وأريد مناقشة مشروع.',
     orderMsg: (f) => ['مرحبًا issa 👋 أريد طلب مشروع.', '', `الاسم: ${f.name || '-'}`, `نوع المشروع: ${f.type}`, f.budget ? `الميزانية: ${f.budget}` : null, '', 'التفاصيل:', f.details || '-'].filter(Boolean).join('\n'),
-    copyLink: 'انسخ الرابط', copied: 'تم النسخ!', sceneBtn: 'الألوان', sceneNames: ['أسود وأبيض','زجاج الشفق','زجاج الغروب','زجاج المحيط','زجاج الورد'],
+    copyLink: 'انسخ الرابط', copied: 'تم النسخ!',
     featured: [
       { name: 'OUDDA — نظام إدارة الأصول', tag: 'Laravel · PHP · MySQL', desc: 'إدارة الأصول والمعدات برموز QR: جرد واستعارة وإرجاع وصيانة وسجل كامل.', links: [{ label: 'الكود', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
       { name: 'دفتر الديون — Daftar Debts', tag: 'Flutter · بدون إنترنت · عربي', desc: 'دفتر ديون عربي لأصحاب البقالات. يعمل بدون إنترنت، مع كشوف حساب نصية وPDF وتقارير ووضع ليلي.', links: [
@@ -409,15 +409,6 @@ function OrderForm({ t }) {
 export default function App() {
   const [theme, setTheme] = useState(() => (localStorage.getItem('issa-theme') === 'light' ? 'light' : 'dark'))
   const [lang, setLang] = useState(() => (localStorage.getItem('issa-lang') === 'ar' ? 'ar' : 'en'))
-  // Liquid-glass scenes (TikTok @settigation): mono identity is the
-  // default; the Colors button cycles 4 coloured glass scenes.
-  const SCENES = ['mono', 'aurora', 'sunset', 'ocean', 'bloom']
-  const [scene, setScene] = useState(() => {
-    const q = new URLSearchParams(location.search).get('scene')
-    if (SCENES.includes(q)) return q
-    const saved = localStorage.getItem('issa-scene')
-    return SCENES.includes(saved) ? saved : 'mono'
-  })
   const [repos, setRepos] = useState(null)
   const [live, setLive] = useState(false)
   const [active, setActive] = useState('about')
@@ -425,7 +416,6 @@ export default function App() {
   useReveal(repos)
 
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('issa-theme', theme) }, [theme])
-  useEffect(() => { document.documentElement.dataset.scene = scene; localStorage.setItem('issa-scene', scene) }, [scene])
   // Layout effect: flip lang/dir before paint so the header never
   // renders one frame in the old direction with the new labels.
   useLayoutEffect(() => {
@@ -475,10 +465,6 @@ export default function App() {
         <button className={lang === 'ar' ? 'on' : ''} onClick={() => setLang('ar')}>عربي</button>
         <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
       </div>
-      <button className={`scene-btn scene-${scene}`} onClick={() => setScene(SCENES[(SCENES.indexOf(scene) + 1) % SCENES.length])}
-        aria-label={`${t.sceneBtn}: ${t.sceneNames[SCENES.indexOf(scene)]}`} title={t.sceneNames[SCENES.indexOf(scene)]}>
-        <span className="scene-dot" aria-hidden="true" />{t.sceneBtn}
-      </button>
       <button className="icon-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Theme">
         <ThemeIcon dark={theme === 'dark'} />
       </button>
@@ -489,7 +475,6 @@ export default function App() {
     <>
       <ScrollProgress />
       <div id="spotlight" aria-hidden="true" />
-      <div className="liquid-bg" aria-hidden="true"><span className="blob b1" /><span className="blob b2" /><span className="blob b3" /><span className="blob b4" /></div>
 
       <header className="mobile-bar">
         <div className="mobile-row">
