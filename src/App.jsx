@@ -1,4 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
 
 const GITHUB = 'https://github.com/abdulrhman4iss'
 const WHATSAPP_NUMBER = '967773360830'
@@ -13,6 +16,7 @@ const T = {
     dir: 'ltr', nav: ['About', 'Skills', 'Projects', 'Start a project'],
     kicker: 'Software Developer · Laravel · Flutter · React',
     roles: ['I build management systems.', 'I build Flutter apps people love.', 'I craft modern React interfaces.', 'I turn ideas into real products.'],
+    whoH: 'Who am I?',
     heroSub: 'Polished, fast and made for real people — systems, mobile apps and web experiences with a glassy modern touch.',
     seeWork: 'See my work', chatWa: 'Chat on WhatsApp', orderBtn: 'Start a project',
     heroStats: [['Laravel', 'Systems & APIs'], ['Flutter', 'Android apps'], ['React', 'Modern web UI']],
@@ -65,6 +69,7 @@ const T = {
     dir: 'rtl', nav: ['عني', 'مهاراتي', 'مشاريعي', 'ابدأ مشروعك'],
     kicker: 'مطوّر برمجيات · Laravel · Flutter · React',
     roles: ['أبني أنظمة إدارة احترافية.', 'أبني تطبيقات Flutter يحبها الناس.', 'أصمّم واجهات React عصرية.', 'أحوّل الأفكار إلى منتجات حقيقية.'],
+    whoH: 'من أنا؟',
     heroSub: 'أعمال مصقولة وسريعة ومصنوعة لناس حقيقيين — أنظمة وتطبيقات جوال ومواقع بلمسة زجاجية عصرية.',
     seeWork: 'شاهد أعمالي', chatWa: 'كلّمني واتساب', orderBtn: 'ابدأ مشروعك',
     heroStats: [['Laravel', 'أنظمة وواجهات برمجية'], ['Flutter', 'تطبيقات أندرويد'], ['React', 'واجهات ويب عصرية']],
@@ -445,6 +450,36 @@ export default function App() {
     return () => { removeEventListener('pointermove', move); if (raf) cancelAnimationFrame(raf) }
   }, [])
 
+  /* RAZE-style immersive hero (TikTok @workflowai1): Lenis smooth
+     scroll + GSAP ScrollTrigger zoom into the central visual while
+     scrolling, mono identity kept, off for reduced-motion. */
+  useEffect(() => {
+    if (reducedMotion()) return
+    gsap.registerPlugin(ScrollTrigger)
+    const lenis = new Lenis({ anchors: true, lerp: 0.09 })
+    lenis.on('scroll', ScrollTrigger.update)
+    const tick = (time) => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    const ctx = gsap.context(() => {
+      gsap.to('.avatar', {
+        scale: 1.35, yPercent: 6, ease: 'none',
+        scrollTrigger: { trigger: '.side-top', start: 'top top', end: '+=600', scrub: true },
+      })
+      gsap.to('.hero-ghost', {
+        scale: 1.6, opacity: 0.25, ease: 'none',
+        scrollTrigger: { trigger: '.side-top', start: 'top top', end: '+=600', scrub: true },
+      })
+      gsap.utils.toArray('.sec-head').forEach((el) => {
+        gsap.from(el, {
+          y: 36, opacity: 0, duration: 0.8, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%' },
+        })
+      })
+    })
+    return () => { ctx.revert(); gsap.ticker.remove(tick); lenis.destroy() }
+  }, [])
+
   useEffect(() => {
     fetch('https://api.github.com/users/abdulrhman4iss/repos?sort=updated&per_page=100', {
       headers: { Accept: 'application/vnd.github+json' },
@@ -494,6 +529,7 @@ export default function App() {
               <h1 dir="ltr"><span className="prompt">&gt;_</span> issa</h1>
             </TiltHero>
             <h2 className="side-title" dir="ltr">Laravel · Flutter · React</h2>
+            <p className="who-h">{t.whoH}</p>
             <p className="side-sub">{t.heroSub}</p>
             <div className="hero-cta">
               <a className="btn primary" href="#order">{t.orderBtn}<Arrow /></a>

@@ -439,3 +439,8 @@ body{background:var(--bg)}
   .side-nav,.side-bottom,.marquee,.marquee-track{animation:none!important}
   .reveal{transition:none!important;transition-delay:0ms!important}
 }
+
+/* RAZE-style hero label + scroll zoom (mono, no glow) */
+.who-h{margin:18px 0 6px;font-size:1.35rem;font-weight:800;line-height:1.2;animation:hero-rise .8s var(--ease) .5s both}
+.avatar,.hero-ghost{will-change:transform}
+@media(prefers-reduced-motion:reduce){.who-h{animation:none!important}}
