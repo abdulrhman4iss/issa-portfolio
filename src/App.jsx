@@ -1,7 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 
 const GITHUB = 'https://github.com/abdulrhman4iss'
 const WHATSAPP_NUMBER = '967773360830'
@@ -172,7 +169,7 @@ function useReveal(dep) {
     if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return }
     const io = new IntersectionObserver(
       (entries) => entries.filter((e) => e.isIntersecting).forEach((e, i) => {
-        e.target.style.transitionDelay = `${Math.min(i, 6) * 70}ms`
+        e.target.style.transitionDelay = `${Math.min(i, 6) * 40}ms`
         e.target.classList.add('in'); io.unobserve(e.target)
       }),
       { threshold: 0.01, rootMargin: '0px 0px 12% 0px' }
@@ -251,18 +248,19 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 function ScrollProgress() {
   const ref = useRef(null)
   useEffect(() => {
-    let raf = 0
+    let raf = 0, max = 1
+    const measure = () => { max = Math.max(1, document.documentElement.scrollHeight - innerHeight) }
     const paint = () => {
       raf = 0
-      const max = document.documentElement.scrollHeight - innerHeight
-      const p = max > 0 ? Math.min(1, scrollY / max) : 0
+      const p = Math.min(1, scrollY / max)
       if (ref.current) ref.current.style.transform = `scaleX(${p})`
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint) }
-    paint()
+    measure(); paint()
+    const onResize = () => { measure(); onScroll() }
     addEventListener('scroll', onScroll, { passive: true })
-    addEventListener('resize', onScroll)
-    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf) }
+    addEventListener('resize', onResize)
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); if (raf) cancelAnimationFrame(raf) }
   }, [])
   return <div ref={ref} className="scroll-progress" aria-hidden="true" />
 }
@@ -294,13 +292,15 @@ function Marquee() {
 function TiltHero({ children }) {
   const zoneRef = useRef(null)
   const innerRef = useRef(null)
-  const st = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0, down: false, timer: 0 })
+  const st = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0, down: false, timer: 0, last: 0 })
 
-  const loop = () => {
+  const loop = (now) => {
     const a = st.current
-    a.vx = (a.vx + (a.tx - a.x) * 0.12) * 0.78
-    a.vy = (a.vy + (a.ty - a.y) * 0.12) * 0.78
-    a.x += a.vx; a.y += a.vy
+    const dt = Math.min(2, Math.max(0.25, (now - (a.last || now)) / 16.667)); a.last = now
+    const damp = Math.pow(0.78, dt)
+    a.vx = (a.vx + (a.tx - a.x) * 0.12 * dt) * damp
+    a.vy = (a.vy + (a.ty - a.y) * 0.12 * dt) * damp
+    a.x += a.vx * dt; a.y += a.vy * dt
     const el = innerRef.current
     if (el) {
       el.style.transform = `translate3d(${(a.x * 18).toFixed(1)}px, ${(a.y * 12).toFixed(1)}px, 0) rotateY(${(a.x * 14).toFixed(2)}deg) rotateX(${(-a.y * 11).toFixed(2)}deg)`
@@ -310,19 +310,16 @@ function TiltHero({ children }) {
     if (Math.abs(a.tx - a.x) + Math.abs(a.ty - a.y) + Math.abs(a.vx) + Math.abs(a.vy) > 0.002) {
       a.raf = requestAnimationFrame(loop)
     } else {
-      a.raf = 0; a.x = a.tx; a.y = a.ty
+      a.raf = 0; a.last = 0; a.x = a.tx; a.y = a.ty
       if (el && !a.tx && !a.ty) { el.style.transform = ''; el.style.removeProperty('--px'); el.style.removeProperty('--py') }
     }
   }
   const kick = () => { if (!st.current.raf) st.current.raf = requestAnimationFrame(loop) }
   const aim = (e) => {
-    const r = zoneRef.current?.getBoundingClientRect()
-    if (!r) return
-    const cx = r.left + r.width / 2
-    const cy = r.top + r.height / 2
+    if (scrollY > innerHeight * 1.3) return
     const clamp = (v) => Math.max(-1, Math.min(1, v))
-    st.current.tx = clamp((e.clientX - cx) / (window.innerWidth * 0.5))
-    st.current.ty = clamp((e.clientY - cy) / (window.innerHeight * 0.5))
+    st.current.tx = clamp((e.clientX / innerWidth) * 2 - 1)
+    st.current.ty = clamp((e.clientY / innerHeight) * 2 - 1)
     kick()
   }
   const home = () => { st.current.tx = 0; st.current.ty = 0; kick() }
@@ -375,7 +372,7 @@ function DragChip({ children }) {
       a.vx = (a.vx - a.x * 0.11) * 0.78
       a.vy = (a.vy - a.y * 0.11) * 0.78
       a.x += a.vx; a.y += a.vy
-      el.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px) rotate(${(a.x * 0.04).toFixed(2)}deg)`
+      el.style.transform = `translate3d(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px, 0) rotate(${(a.x * 0.04).toFixed(2)}deg)`
       if (Math.abs(a.x) + Math.abs(a.y) + Math.abs(a.vx) + Math.abs(a.vy) > 0.4) {
         a.raf = requestAnimationFrame(step)
       } else {
@@ -403,7 +400,7 @@ function DragChip({ children }) {
     a.x = clamp(e.clientX - a.sx); a.y = clamp(e.clientY - a.sy)
     a.vx = (e.clientX - a.lx) * 0.55; a.vy = (e.clientY - a.ly) * 0.55
     a.lx = e.clientX; a.ly = e.clientY
-    ref.current.style.transform = `translate(${a.x}px, ${a.y}px) rotate(${(a.x * 0.04).toFixed(2)}deg) scale(1.12)`
+    ref.current.style.transform = `translate3d(${a.x}px, ${a.y}px, 0) rotate(${(a.x * 0.04).toFixed(2)}deg) scale(1.12)`
   }
   const up = () => {
     const a = st.current
@@ -476,40 +473,38 @@ export default function App() {
     const glow = document.getElementById('spotlight')
     if (!glow || matchMedia('(pointer: coarse)').matches) return
     let raf = 0, x = 0, y = 0
-    const paint = () => { raf = 0; glow.style.background = `radial-gradient(600px at ${x}px ${y}px, var(--spot), transparent 80%)` }
+    const paint = () => { raf = 0; glow.style.transform = `translate3d(${x - 300}px, ${y - 300}px, 0)` }
     const move = (e) => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(paint) }
     addEventListener('pointermove', move, { passive: true })
     return () => { removeEventListener('pointermove', move); if (raf) cancelAnimationFrame(raf) }
   }, [])
 
-  /* RAZE-style immersive hero (TikTok @workflowai1): Lenis smooth
-     scroll + GSAP ScrollTrigger zoom into the central visual while
-     scrolling, mono identity kept, off for reduced-motion. */
+  /* High-FPS pass: native scroll + one rAF-throttled transform
+     update for the hero zoom, only while the hero is on screen.
+     No GSAP/Lenis runtime: far less JS to parse, and no JS-driven
+     scrolling fighting the phone touch compositor. */
   useEffect(() => {
     if (reducedMotion()) return
-    gsap.registerPlugin(ScrollTrigger)
-    const lenis = new Lenis({ anchors: true, lerp: 0.09 })
-    lenis.on('scroll', ScrollTrigger.update)
-    const tick = (time) => lenis.raf(time * 1000)
-    gsap.ticker.add(tick)
-    gsap.ticker.lagSmoothing(0)
-    const ctx = gsap.context(() => {
-      gsap.to('.avatar', {
-        scale: 1.35, yPercent: 6, ease: 'none',
-        scrollTrigger: { trigger: '.side-top', start: 'top top', end: '+=600', scrub: true },
-      })
-      gsap.to('.hero-ghost', {
-        scale: 1.6, opacity: 0.25, ease: 'none',
-        scrollTrigger: { trigger: '.side-top', start: 'top top', end: '+=600', scrub: true },
-      })
-      gsap.utils.toArray('.sec-head').forEach((el) => {
-        gsap.from(el, {
-          y: 36, opacity: 0, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%' },
-        })
-      })
-    })
-    return () => { ctx.revert(); gsap.ticker.remove(tick); lenis.destroy() }
+    const avatar = document.querySelector('.avatar')
+    const ghost = document.querySelector('.hero-ghost')
+    if (!avatar || !ghost) return
+    let raf = 0, idle = 0
+    const paint = () => {
+      raf = 0
+      const p = Math.min(1, scrollY / 600)
+      avatar.style.transform = p ? `translate3d(0, ${(p * 14).toFixed(1)}px, 0) scale(${(1 + p * 0.18).toFixed(3)})` : ''
+      ghost.style.transform = p ? `scale(${(1 + p * 0.35).toFixed(3)})` : ''
+      ghost.style.opacity = p ? String(0.55 - p * 0.3) : ''
+    }
+    const onScroll = () => {
+      if (scrollY > 700) { if (raf) cancelAnimationFrame(raf); raf = 0; return }
+      avatar.style.willChange = ghost.style.willChange = 'transform'
+      clearTimeout(idle)
+      idle = setTimeout(() => { avatar.style.willChange = ghost.style.willChange = '' }, 180)
+      if (!raf) raf = requestAnimationFrame(paint)
+    }
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => { removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); clearTimeout(idle) }
   }, [])
 
   useEffect(() => {
@@ -557,7 +552,7 @@ export default function App() {
             <div className="side-controls">{controls}</div>
             <TiltHero>
               <span className="hero-ghost" aria-hidden="true" dir="ltr">ISSA</span>
-              <span className="person"><img className="avatar" src="https://github.com/abdulrhman4iss.png" alt="issa" draggable="false" /></span>
+              <span className="person"><img className="avatar" src="https://github.com/abdulrhman4iss.png?size=384" alt="issa" draggable="false" decoding="async" fetchPriority="high" /></span>
               <h1 dir="ltr"><span className="prompt">&gt;_</span> issa</h1>
             </TiltHero>
             <h2 className="side-title" dir="ltr">Laravel · Flutter · React</h2>
@@ -579,12 +574,12 @@ export default function App() {
 
         <main className="content">
           <section id="about" className="section">
-            <h3 className="sec-head"><span className="sec-num" dir="ltr">01</span>{t.aboutH}</h3>
+            <h3 className="sec-head reveal"><span className="sec-num" dir="ltr">01</span>{t.aboutH}</h3>
             <div className="prose reveal">{t.about.map((p, i) => <p key={i}>{p}</p>)}</div>
           </section>
 
           <section id="skills" className="section">
-            <h3 className="sec-head"><span className="sec-num" dir="ltr">02</span>{t.skillsH}</h3>
+            <h3 className="sec-head reveal"><span className="sec-num" dir="ltr">02</span>{t.skillsH}</h3>
             {skillItems.map((items, i) => (
               <div className="skill-row reveal" key={i}>
                 <h4>{t.skillGroups[i]}</h4>
@@ -594,7 +589,7 @@ export default function App() {
           </section>
 
           <section id="projects" className="section">
-            <h3 className="sec-head"><span className="sec-num" dir="ltr">03</span>{t.featuredH}</h3>
+            <h3 className="sec-head reveal"><span className="sec-num" dir="ltr">03</span>{t.featuredH}</h3>
             <ul className="project-list">
               {t.featured.map((p, i) => (
                 <li key={p.name} className="reveal">
@@ -619,7 +614,7 @@ export default function App() {
               ))}
             </ul>
 
-            <h3 className="sec-head sub">{t.allH} {live && <span className="live">{t.liveGh}</span>}</h3>
+            <h3 className="sec-head sub reveal">{t.allH} {live && <span className="live">{t.liveGh}</span>}</h3>
             {!repos ? <p className="muted">{t.loading}</p> : (
               <ul className="project-list compact">
                 {repos.map((r) => (
@@ -637,7 +632,7 @@ export default function App() {
           </section>
 
           <section id="order" className="section">
-            <h3 className="sec-head"><span className="sec-num" dir="ltr">04</span>{t.orderH}</h3>
+            <h3 className="sec-head reveal"><span className="sec-num" dir="ltr">04</span>{t.orderH}</h3>
             <p className="prose reveal">{t.orderSub}</p>
             <OrderForm t={t} />
             <div className="card-links reveal">

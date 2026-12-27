@@ -463,3 +463,22 @@ body{background:var(--bg)}
     scale(calc(1 + var(--px,0)*var(--px,0)*0.05))}
 }
 @media(prefers-reduced-motion:reduce){.person,.tilt-inner h1{transform:none}}
+
+/* ===== High-FPS / light pass (2026-12-27) =====
+   Same mono glass identity, cheaper paint: smaller backdrop blur,
+   compositor-only transforms, no permanent will-change layers,
+   off-screen sections skipped by the renderer. */
+:root{--blur:6px}
+@media(max-width:1023px){:root{--blur:4px}}
+#spotlight{inset:auto;left:0;top:0;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(300px at 50% 50%,var(--spot),transparent 80%);
+  transform:translate3d(-600px,-600px,0)}
+.avatar,.hero-ghost{will-change:auto}
+.avatar{animation:hero-rise .7s var(--ease) .1s both}
+.reveal{transform:translate3d(0,14px,0);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.reveal.in{transform:none}
+.project{transition:background var(--t)}
+.marquee-track{animation-duration:30s}
+@keyframes marquee-move{to{transform:translate3d(-50%,0,0)}}
+.scroll-progress{will-change:transform}
+@media(prefers-reduced-motion:reduce){.avatar{animation:none!important}}
