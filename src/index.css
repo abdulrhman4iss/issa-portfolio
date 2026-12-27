@@ -444,3 +444,22 @@ body{background:var(--bg)}
 .who-h{margin:18px 0 6px;font-size:1.35rem;font-weight:800;line-height:1.2;animation:hero-rise .8s var(--ease) .5s both}
 .avatar,.hero-ghost{will-change:transform}
 @media(prefers-reduced-motion:reduce){.who-h{animation:none!important}}
+
+/* ===== Person follows click/cursor (RAZE, 2026-12-27) =====
+   .person is the travelling layer: it moves toward the pointer
+   (--px/--py set by TiltHero's spring) and leans into the move.
+   .avatar inside keeps only the GSAP scroll zoom, so the two
+   transforms never overwrite each other. Mono identity kept. */
+.person{display:block;position:relative;z-index:1;will-change:transform;
+  transform:translate3d(calc(var(--px,0)*52px),calc(var(--py,0)*36px),40px)
+    rotate(calc(var(--px,0)*3.5deg))
+    scale(calc(1 + var(--px,0)*var(--px,0)*0.05))}
+.tilt-inner .avatar{transform:none}
+.tilt-inner h1{transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-8px),16px)}
+.side h1{animation-fill-mode:backwards}
+@media(max-width:560px){
+  .person{transform:translate3d(calc(var(--px,0)*44px),calc(var(--py,0)*30px),40px)
+    rotate(calc(var(--px,0)*3.5deg))
+    scale(calc(1 + var(--px,0)*var(--px,0)*0.05))}
+}
+@media(prefers-reduced-motion:reduce){.person,.tilt-inner h1{transform:none}}

@@ -283,22 +283,27 @@ function Marquee() {
   )
 }
 
-/* Logo + avatar tilt/parallax following finger or cursor, springing back on release */
+/* The person follows your click / cursor anywhere on the page
+   (RAZE hero, TikTok @workflowai1): the portrait layer (.person)
+   travels toward the pointer with a spring lag and leans into it,
+   while the ghost type and logo drift less / opposite for depth.
+   Mouse: follows continuously. Touch: follows the tap/drag, holds
+   a moment on release so the move is visible, then springs home.
+   The follow lives on .person, NOT on .avatar, so the GSAP scroll
+   zoom on .avatar can never overwrite it. */
 function TiltHero({ children }) {
   const zoneRef = useRef(null)
   const innerRef = useRef(null)
-  const st = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0 })
-
-  useEffect(() => () => { if (st.current.raf) cancelAnimationFrame(st.current.raf) }, [])
+  const st = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0, down: false, timer: 0 })
 
   const loop = () => {
     const a = st.current
-    a.vx = (a.vx + (a.tx - a.x) * 0.09) * 0.8
-    a.vy = (a.vy + (a.ty - a.y) * 0.09) * 0.8
+    a.vx = (a.vx + (a.tx - a.x) * 0.12) * 0.78
+    a.vy = (a.vy + (a.ty - a.y) * 0.12) * 0.78
     a.x += a.vx; a.y += a.vy
     const el = innerRef.current
     if (el) {
-      el.style.transform = `rotateY(${(a.x * 12).toFixed(2)}deg) rotateX(${(-a.y * 10).toFixed(2)}deg)`
+      el.style.transform = `translate3d(${(a.x * 18).toFixed(1)}px, ${(a.y * 12).toFixed(1)}px, 0) rotateY(${(a.x * 14).toFixed(2)}deg) rotateX(${(-a.y * 11).toFixed(2)}deg)`
       el.style.setProperty('--px', a.x.toFixed(3))
       el.style.setProperty('--py', a.y.toFixed(3))
     }
@@ -310,18 +315,45 @@ function TiltHero({ children }) {
     }
   }
   const kick = () => { if (!st.current.raf) st.current.raf = requestAnimationFrame(loop) }
-  const move = (e) => {
-    if (reducedMotion()) return
-    const r = zoneRef.current.getBoundingClientRect()
-    const pad = 60
-    st.current.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1))
-    st.current.ty = Math.max(-1, Math.min(1, ((e.clientY - (r.top - pad)) / (r.height + pad * 2)) * 2 - 1))
+  const aim = (e) => {
+    const r = zoneRef.current?.getBoundingClientRect()
+    if (!r) return
+    const cx = r.left + r.width / 2
+    const cy = r.top + r.height / 2
+    const clamp = (v) => Math.max(-1, Math.min(1, v))
+    st.current.tx = clamp((e.clientX - cx) / (window.innerWidth * 0.5))
+    st.current.ty = clamp((e.clientY - cy) / (window.innerHeight * 0.5))
     kick()
   }
-  const leave = () => { st.current.tx = 0; st.current.ty = 0; kick() }
+  const home = () => { st.current.tx = 0; st.current.ty = 0; kick() }
+
+  useEffect(() => {
+    if (reducedMotion()) return
+    const a = st.current
+    const onMove = (e) => { if (e.pointerType !== 'touch' || a.down) aim(e) }
+    const onDown = (e) => { a.down = true; clearTimeout(a.timer); aim(e) }
+    const onUp = (e) => {
+      a.down = false
+      if (e.pointerType === 'touch') { clearTimeout(a.timer); a.timer = setTimeout(home, 1200) }
+    }
+    addEventListener('pointermove', onMove, { passive: true })
+    addEventListener('pointerdown', onDown, { passive: true })
+    addEventListener('pointerup', onUp, { passive: true })
+    addEventListener('pointercancel', onUp, { passive: true })
+    document.documentElement.addEventListener('mouseleave', home)
+    return () => {
+      removeEventListener('pointermove', onMove)
+      removeEventListener('pointerdown', onDown)
+      removeEventListener('pointerup', onUp)
+      removeEventListener('pointercancel', onUp)
+      document.documentElement.removeEventListener('mouseleave', home)
+      clearTimeout(a.timer)
+      if (a.raf) cancelAnimationFrame(a.raf)
+    }
+  }, [])
 
   return (
-    <div ref={zoneRef} className="tilt-zone" onPointerMove={move} onPointerDown={move} onPointerLeave={leave} onPointerUp={leave} onPointerCancel={leave}>
+    <div ref={zoneRef} className="tilt-zone">
       <div ref={innerRef} className="tilt-inner">{children}</div>
     </div>
   )
@@ -525,7 +557,7 @@ export default function App() {
             <div className="side-controls">{controls}</div>
             <TiltHero>
               <span className="hero-ghost" aria-hidden="true" dir="ltr">ISSA</span>
-              <img className="avatar" src="https://github.com/abdulrhman4iss.png" alt="issa" draggable="false" />
+              <span className="person"><img className="avatar" src="https://github.com/abdulrhman4iss.png" alt="issa" draggable="false" /></span>
               <h1 dir="ltr"><span className="prompt">&gt;_</span> issa</h1>
             </TiltHero>
             <h2 className="side-title" dir="ltr">Laravel · Flutter · React</h2>
