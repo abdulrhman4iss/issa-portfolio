@@ -512,3 +512,12 @@ body{background:var(--bg)}
 .proof div{border-block:1px solid var(--line);padding:12px 4px;display:grid;gap:2px}
 .proof strong{font-size:1.5rem;line-height:1;color:var(--head);font-family:"Space Grotesk",Inter,sans-serif}
 .proof span{font-size:.85rem;color:var(--muted)}
+
+/* Hallmark-inspired redesign | إعادة تصميم بأسلوب Hallmark: editorial, sharp, no glass glow */
+body{background:var(--bg)}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+.card,.project,.service,.stat,.skill-group{border-radius:2px!important;box-shadow:none!important;background:transparent!important;border:1px solid var(--line)!important}
+.btn,.social,.icon-btn,.lang-switch{border-radius:2px!important;box-shadow:none!important}
+h1{letter-spacing:-.05em!important}h2{border-top:2px solid var(--head);padding-top:14px}
+.avatar{border-radius:2px!important;box-shadow:none!important}
+.mobile-bar{background:var(--bg)!important}
