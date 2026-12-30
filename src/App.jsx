@@ -16,6 +16,8 @@ const T = {
     whoH: 'Who am I?',
     heroSub: 'I build management systems, Flutter apps and web interfaces for shops, clinics, students and small teams — clear, fast and ready to use.',
     avail: 'Available for new projects',
+    proof: [['6','selected projects'],['3','published Android apps'],['AR + EN','Arabic-first interfaces']],
+    emailMe: 'Email me',
     servicesH: 'What I can build for you',
     services: [['Management systems','Laravel systems for inventory, students, clinics and daily operations — with roles, search and reports.'],['Mobile apps','Flutter Android apps that work offline when needed, with backup and a simple Arabic interface.'],['Websites & interfaces','Fast black-and-white websites and dashboards that explain your work and bring orders to WhatsApp.']],
     projectsIntro: 'Six selected projects. Each one says what it does, who it helps, and where to try or read the code.',
@@ -76,6 +78,8 @@ const T = {
     whoH: 'من أنا؟',
     heroSub: 'أبني أنظمة إدارة وتطبيقات Flutter وواجهات ويب للمحلات والعيادات والطلاب والفرق الصغيرة — واضحة وسريعة وجاهزة للاستخدام.',
     avail: 'متاح لمشاريع جديدة',
+    proof: [['6','مشاريع مختارة'],['3','تطبيقات أندرويد منشورة'],['عربي + EN','واجهات عربية أولًا']],
+    emailMe: 'راسلني بالبريد',
     servicesH: 'ماذا أستطيع أن أبني لك؟',
     services: [['أنظمة إدارة','أنظمة Laravel للمخزون والطلاب والعيادات والعمل اليومي — بصلاحيات وبحث وتقارير.'],['تطبيقات جوال','تطبيقات Flutter لأندرويد تعمل بدون إنترنت عند الحاجة، مع نسخ احتياطي وواجهة عربية بسيطة.'],['مواقع وواجهات','مواقع ولوحات سريعة بالأسود والأبيض تشرح عملك وتوصل الطلبات إلى واتساب.']],
     projectsIntro: 'ستة مشاريع مختارة. كل مشروع يوضح ماذا يفعل، ولمن يفيد، وأين تجربه أو تقرأ الكود.',
@@ -591,6 +595,7 @@ export default function App() {
           <section id="about" className="section">
             <h3 className="sec-head reveal"><span className="sec-num" dir="ltr">01</span>{t.aboutH}</h3>
             <div className="prose reveal">{t.about.map((p, i) => <p key={i}>{p}</p>)}</div>
+            <div className="proof reveal">{t.proof.map(([n,d]) => <div key={d}><strong dir="ltr">{n}</strong><span>{d}</span></div>)}</div>
             <h4 className="sub-h reveal">{t.servicesH}</h4>
             <div className="services">{t.services.map(([h,d]) => <article className="service reveal" key={h}><h5>{h}</h5><p>{d}</p></article>)}</div>
           </section>
@@ -659,6 +664,7 @@ export default function App() {
             <div className="card-links reveal">
               <a className="btn wa" href={waLink(t.waHello)} target="_blank" rel="noreferrer"><WaIcon size={20} />{t.waMe}</a>
               <a className="btn outline" href={GITHUB} target="_blank" rel="noreferrer" dir="ltr"><GhIcon size={20} />github.com/abdulrhman4iss</a>
+              <a className="btn outline" href="mailto:abdulrhman4issa@gmail.com">{t.emailMe}</a>
             </div>
           </section>
 

@@ -508,3 +508,7 @@ body{background:var(--bg)}
 .process span{font-size:.9rem;color:var(--muted)}
 @media(max-width:760px){.services,.process{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.avail{animation:none!important}}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 4px}
+.proof div{border-block:1px solid var(--line);padding:12px 4px;display:grid;gap:2px}
+.proof strong{font-size:1.5rem;line-height:1;color:var(--head);font-family:"Space Grotesk",Inter,sans-serif}
+.proof span{font-size:.85rem;color:var(--muted)}
