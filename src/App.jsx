@@ -14,7 +14,14 @@ const T = {
     kicker: 'Software Developer · Laravel · Flutter · React',
     roles: ['I build management systems.', 'I build Flutter apps people love.', 'I craft modern React interfaces.', 'I turn ideas into real products.'],
     whoH: 'Who am I?',
-    heroSub: 'Polished, fast and made for real people — systems, mobile apps and web experiences with a glassy modern touch.',
+    heroSub: 'I build management systems, Flutter apps and web interfaces for shops, clinics, students and small teams — clear, fast and ready to use.',
+    avail: 'Available for new projects',
+    servicesH: 'What I can build for you',
+    services: [['Management systems','Laravel systems for inventory, students, clinics and daily operations — with roles, search and reports.'],['Mobile apps','Flutter Android apps that work offline when needed, with backup and a simple Arabic interface.'],['Websites & interfaces','Fast black-and-white websites and dashboards that explain your work and bring orders to WhatsApp.']],
+    projectsIntro: 'Six selected projects. Each one says what it does, who it helps, and where to try or read the code.',
+    outcome: 'Result',
+    processH: 'How we work',
+    process: [['1 · Tell me the idea','Send the goal, who will use it, and any deadline on WhatsApp.'],['2 · I build and show you','You see a working version, not only pictures, and we adjust it together.'],['3 · Launch and support','You receive the live link or app file, with the next steps explained simply.']],
     seeWork: 'See my work', chatWa: 'Chat on WhatsApp', orderBtn: 'Start a project',
     heroStats: [['Laravel', 'Systems & APIs'], ['Flutter', 'Android apps'], ['React', 'Modern web UI']],
     profileH: 'My GitHub profile', profileTag: 'GitHub profile', live: '● live',
@@ -23,7 +30,7 @@ const T = {
     aboutH: 'About me',
     about: [
       <>I'm <strong>issa</strong> (aboodissa on GitHub), a developer focused on <strong>Laravel, Flutter and React</strong>. I care about interfaces that look professional and feel smooth — glassy, modern and easy for anyone to use.</>,
-      <>My work is practical and people-facing: an asset-management system with QR codes, a clinic app, a student app my classmates use to download course files their doctors upload, and an offline Arabic debt-notebook app built for a grocery shop owner.</>,
+      <>My work is practical and people-facing: an asset-management system with QR codes, a clinic app, a student app my classmates use to download course files their doctors upload, and an offline Arabic debt-notebook app for shops and commercial activities.</>,
       <>Need a website, an app or a system for your business? Look at the work below, then <a href="#order">start a project</a> — I'll reply on WhatsApp.</>,
     ],
     skillsH: 'Skills',
@@ -44,22 +51,22 @@ const T = {
     orderMsg: (f) => ['Hello issa 👋 I would like to order a project.', '', `Name: ${f.name || '-'}`, `Project type: ${f.type}`, f.budget ? `Budget: ${f.budget}` : null, '', 'Details:', f.details || '-'].filter(Boolean).join('\n'),
     copyLink: 'Copy link', copied: 'Copied!',
     featured: [
-      { name: 'OUDDA Asset Management System', tag: 'Laravel · PHP · MySQL', desc: 'Asset and equipment management with QR codes: inventory, borrowing, returns, maintenance and full history.', links: [{ label: 'Code', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
-      { name: 'Daftar Debts — دفتر الديون', tag: 'Flutter · Offline-first · Arabic', desc: 'Arabic debt notebook for grocery shops. Works offline, with customer statements as text or PDF, reports and dark mode.', links: [
+      { name: 'OUDDA Asset Management System', tag: 'Laravel · PHP · MySQL', desc: 'Asset and equipment management with QR codes: inventory, borrowing, returns, maintenance and full history.', outcome: 'Every asset has a QR identity and a traceable history.', links: [{ label: 'Code', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
+      { name: 'Daftar Debts — دفتر الديون', tag: 'Flutter · Offline-first · Arabic', desc: 'Arabic debt notebook for all kinds of shops and commercial activities. Works offline, with customer statements, reports and on-device backup at 22:30.', outcome: 'Published and working offline — download the APK or try the web preview.', links: [
         { label: 'Code', href: `${GITHUB}/daftar-debts` },
-        { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/daftar-debts/releases/download/v0.2.3/app-arm64-v8a-release.apk' },
+        { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/daftar-debts/releases/download/v0.4.1/app-arm64-v8a-release.apk' },
         { label: 'Live web preview', href: 'https://abdulrhman4iss.github.io/daftar-debts/' },
       ] },
-      { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'Student app used by my classmates: doctors upload course files, students search and download them. Firebase/NoSQL for data, Supabase Storage for files.', note: 'Copy the link and paste it into Chrome to download — faster and more reliable.', copyHref: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk' },
-      { name: 'Clinic', tag: 'Flutter · Dart', desc: 'Flutter clinic app for everyday clinic workflows.', links: [
+      { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'Student app used by my classmates: doctors upload course files, students search and download them. Firebase/NoSQL for data, Supabase Storage for files.', outcome: 'Used by classmates to reach course files from one place.', note: 'Copy the link and paste it into Chrome to download — faster and more reliable.', copyHref: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk' },
+      { name: 'Clinic', tag: 'Flutter · Dart', desc: 'Flutter clinic app for everyday clinic workflows.', outcome: 'Published Android app — download and try it.', links: [
         { label: 'Code', href: `${GITHUB}/clinic` },
         { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/clinic/releases/download/v1.0.0/app-arm64-v8a-release.apk' },
       ] },
-      { name: 'Guess Me — مين أنا؟', tag: 'Flutter · Party game · Arabic', desc: 'Heads Up-style party game with 140 characters: two teams, talk hints, phone tilt for correct or skip, sound and vibration.', links: [
+      { name: 'Guess Me — مين أنا؟', tag: 'Flutter · Party game · Arabic', desc: 'Heads Up-style party game with 140 characters: two teams, talk hints, phone tilt for correct or skip, sound and vibration.', outcome: 'Published party game, ready to play with friends.', links: [
         { label: 'Code', href: `${GITHUB}/guess-me` },
         { label: 'Download APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.3/app-arm64-v8a-release.apk' },
       ] },
-      { name: 'Student Management System', tag: 'Jakarta EE · GlassFish · MySQL', desc: 'University student management system with Admin and Employee roles: students, teachers, courses, enrollments, grades, GPA calculation and reports.', links: [{ label: 'Code', href: `${GITHUB}/StudentManagementSystem` }] },
+      { name: 'Student Management System', tag: 'Jakarta EE · GlassFish · MySQL', desc: 'University student management system with Admin and Employee roles: students, teachers, courses, enrollments, grades, GPA calculation and reports.', outcome: 'Full roles, weighted GPA and reports in one system.', links: [{ label: 'Code', href: `${GITHUB}/StudentManagementSystem` }] },
     ],
   },
   ar: {
@@ -67,7 +74,14 @@ const T = {
     kicker: 'مطوّر برمجيات · Laravel · Flutter · React',
     roles: ['أبني أنظمة إدارة احترافية.', 'أبني تطبيقات Flutter يحبها الناس.', 'أصمّم واجهات React عصرية.', 'أحوّل الأفكار إلى منتجات حقيقية.'],
     whoH: 'من أنا؟',
-    heroSub: 'أعمال مصقولة وسريعة ومصنوعة لناس حقيقيين — أنظمة وتطبيقات جوال ومواقع بلمسة زجاجية عصرية.',
+    heroSub: 'أبني أنظمة إدارة وتطبيقات Flutter وواجهات ويب للمحلات والعيادات والطلاب والفرق الصغيرة — واضحة وسريعة وجاهزة للاستخدام.',
+    avail: 'متاح لمشاريع جديدة',
+    servicesH: 'ماذا أستطيع أن أبني لك؟',
+    services: [['أنظمة إدارة','أنظمة Laravel للمخزون والطلاب والعيادات والعمل اليومي — بصلاحيات وبحث وتقارير.'],['تطبيقات جوال','تطبيقات Flutter لأندرويد تعمل بدون إنترنت عند الحاجة، مع نسخ احتياطي وواجهة عربية بسيطة.'],['مواقع وواجهات','مواقع ولوحات سريعة بالأسود والأبيض تشرح عملك وتوصل الطلبات إلى واتساب.']],
+    projectsIntro: 'ستة مشاريع مختارة. كل مشروع يوضح ماذا يفعل، ولمن يفيد، وأين تجربه أو تقرأ الكود.',
+    outcome: 'النتيجة',
+    processH: 'كيف نشتغل؟',
+    process: [['1 · احكِ لي الفكرة','أرسل الهدف ومن سيستخدمه وأي موعد نهائي على واتساب.'],['2 · أبني وأريك','ترى نسخة تعمل فعلًا لا صورًا فقط، ونعدّلها معًا.'],['3 · الإطلاق والدعم','تستلم الرابط الحي أو ملف التطبيق، مع شرح الخطوات التالية ببساطة.']],
     seeWork: 'شاهد أعمالي', chatWa: 'كلّمني واتساب', orderBtn: 'ابدأ مشروعك',
     heroStats: [['Laravel', 'أنظمة وواجهات برمجية'], ['Flutter', 'تطبيقات أندرويد'], ['React', 'واجهات ويب عصرية']],
     profileH: 'بروفايلي على GitHub', profileTag: 'بروفايل GitHub', live: '● مباشر',
@@ -76,7 +90,7 @@ const T = {
     aboutH: 'عني',
     about: [
       <>أنا <strong>issa</strong> ‏(aboodissa على GitHub)، مطوّر متخصص في <strong>Laravel وFlutter وReact</strong>. أهتم بواجهات تبدو احترافية وتتحرك بسلاسة — زجاجية وعصرية وسهلة على أي مستخدم.</>,
-      <>أعمالي عملية وقريبة من الناس: نظام إدارة أصول برموز QR، وتطبيق عيادة، وتطبيق طلاب يستخدمه زملائي لتنزيل ملفات المواد التي يرفعها الدكاترة، وتطبيق دفتر ديون عربي يعمل بدون إنترنت صُنع لصاحب بقالة.</>,
+      <>أعمالي عملية وقريبة من الناس: نظام إدارة أصول برموز QR، وتطبيق عيادة، وتطبيق طلاب يستخدمه زملائي لتنزيل ملفات المواد التي يرفعها الدكاترة، وتطبيق دفتر ديون عربي يعمل بدون إنترنت للمحلات والأنشطة التجارية.</>,
       <>تحتاج موقعًا أو تطبيقًا أو نظامًا لعملك؟ شاهد الأعمال بالأسفل ثم <a href="#order">ابدأ مشروعك</a> — وسأرد عليك على واتساب.</>,
     ],
     skillsH: 'مهاراتي',
@@ -97,29 +111,29 @@ const T = {
     orderMsg: (f) => ['مرحبًا issa 👋 أريد طلب مشروع.', '', `الاسم: ${f.name || '-'}`, `نوع المشروع: ${f.type}`, f.budget ? `الميزانية: ${f.budget}` : null, '', 'التفاصيل:', f.details || '-'].filter(Boolean).join('\n'),
     copyLink: 'انسخ الرابط', copied: 'تم النسخ!',
     featured: [
-      { name: 'OUDDA — نظام إدارة الأصول', tag: 'Laravel · PHP · MySQL', desc: 'إدارة الأصول والمعدات برموز QR: جرد واستعارة وإرجاع وصيانة وسجل كامل.', links: [{ label: 'الكود', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
-      { name: 'دفتر الديون — Daftar Debts', tag: 'Flutter · بدون إنترنت · عربي', desc: 'دفتر ديون عربي لأصحاب البقالات. يعمل بدون إنترنت، مع كشوف حساب نصية وPDF وتقارير ووضع ليلي.', links: [
+      { name: 'OUDDA — نظام إدارة الأصول', tag: 'Laravel · PHP · MySQL', desc: 'إدارة الأصول والمعدات برموز QR: جرد واستعارة وإرجاع وصيانة وسجل كامل.', outcome: 'لكل أصل هوية QR وسجل يمكن تتبعه.', links: [{ label: 'الكود', href: `${GITHUB}/OUDDA-Asset-Management-System` }] },
+      { name: 'دفتر الديون — Daftar Debts', tag: 'Flutter · بدون إنترنت · عربي', desc: 'دفتر ديون عربي لكل المحلات والأنشطة التجارية. يعمل بدون إنترنت، مع كشوف حساب وتقارير ونسخ احتياطي على الجهاز 22:30.', outcome: 'منشور ويعمل بدون إنترنت — نزّل APK أو جرّب معاينة الويب.', links: [
         { label: 'الكود', href: `${GITHUB}/daftar-debts` },
-        { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/daftar-debts/releases/download/v0.2.3/app-arm64-v8a-release.apk' },
+        { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/daftar-debts/releases/download/v0.4.1/app-arm64-v8a-release.apk' },
         { label: 'معاينة ويب', href: 'https://abdulrhman4iss.github.io/daftar-debts/' },
       ] },
-      { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'تطبيق طلاب يستخدمه زملائي: الدكاترة يرفعون ملفات المواد والطلاب يبحثون وينزّلونها. Firebase/NoSQL للبيانات وSupabase Storage للملفات.', note: 'انسخ الرابط والصقه في Chrome للتنزيل — أسرع وأكثر موثوقية.', copyHref: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk' },
-      { name: 'Clinic — تطبيق عيادة', tag: 'Flutter · Dart', desc: 'تطبيق عيادة بـFlutter لسير العمل اليومي في العيادات.', links: [
+      { name: 'IT Academic', tag: 'Flutter · Firebase · Supabase Storage', desc: 'تطبيق طلاب يستخدمه زملائي: الدكاترة يرفعون ملفات المواد والطلاب يبحثون وينزّلونها. Firebase/NoSQL للبيانات وSupabase Storage للملفات.', outcome: 'يستخدمه زملائي للوصول لملفات المواد من مكان واحد.', note: 'انسخ الرابط والصقه في Chrome للتنزيل — أسرع وأكثر موثوقية.', copyHref: 'https://drive.google.com/file/d/11tkC7qRYpo1Y8Cl2bGZq-mkfAIaDJNea/view?usp=drivesdk' },
+      { name: 'Clinic — تطبيق عيادة', tag: 'Flutter · Dart', desc: 'تطبيق عيادة بـFlutter لسير العمل اليومي في العيادات.', outcome: 'تطبيق أندرويد منشور — نزّله وجرّبه.', links: [
         { label: 'الكود', href: `${GITHUB}/clinic` },
         { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/clinic/releases/download/v1.0.0/app-arm64-v8a-release.apk' },
       ] },
-      { name: 'مين أنا؟ — Guess Me', tag: 'Flutter · لعبة جماعية · عربي', desc: 'لعبة تخمين شخصيات جماعية فيها 140 شخصية: فريقان، تلميحات بالكلام، إمالة الجوال للصح والتخطي، صوت واهتزاز.', links: [
+      { name: 'مين أنا؟ — Guess Me', tag: 'Flutter · لعبة جماعية · عربي', desc: 'لعبة تخمين شخصيات جماعية فيها 140 شخصية: فريقان، تلميحات بالكلام، إمالة الجوال للصح والتخطي، صوت واهتزاز.', outcome: 'لعبة جماعية منشورة وجاهزة للعب مع الأصدقاء.', links: [
         { label: 'الكود', href: `${GITHUB}/guess-me` },
         { label: 'تنزيل APK', href: 'https://github.com/abdulrhman4iss/guess-me/releases/download/v0.1.3/app-arm64-v8a-release.apk' },
       ] },
-      { name: 'نظام إدارة الطلاب — Student Management', tag: 'Jakarta EE · GlassFish · MySQL', desc: 'نظام جامعي لإدارة الطلاب بصلاحيات مدير وموظف: طلاب ومعلمون ومقررات وتسجيل ودرجات وحساب المعدل وتقارير.', links: [{ label: 'الكود', href: `${GITHUB}/StudentManagementSystem` }] },
+      { name: 'نظام إدارة الطلاب — Student Management', tag: 'Jakarta EE · GlassFish · MySQL', desc: 'نظام جامعي لإدارة الطلاب بصلاحيات مدير وموظف: طلاب ومعلمون ومقررات وتسجيل ودرجات وحساب المعدل وتقارير.', outcome: 'صلاحيات كاملة ومعدل موزون وتقارير في نظام واحد.', links: [{ label: 'الكود', href: `${GITHUB}/StudentManagementSystem` }] },
     ],
   },
 }
 
 const fallbackRepos = [
   { id: 1, name: 'OUDDA-Asset-Management-System', description: 'Smart asset management with QR codes — Laravel, PHP, MySQL.', language: 'PHP', html_url: `${GITHUB}/OUDDA-Asset-Management-System` },
-  { id: 2, name: 'daftar-debts', description: 'Offline Arabic debt-notebook app for grocery shops — Flutter.', language: 'Dart', html_url: `${GITHUB}/daftar-debts` },
+  { id: 2, name: 'daftar-debts', description: 'Offline Arabic debt-notebook app for all commercial activities — Flutter.', language: 'Dart', html_url: `${GITHUB}/daftar-debts` },
   { id: 3, name: 'clinic', description: 'Flutter clinic app.', language: 'Dart', html_url: `${GITHUB}/clinic` },
   { id: 4, name: 'guess-me', description: 'Heads Up-style Flutter party game «مين أنا؟» — 140 characters, two teams, phone tilt.', language: 'Dart', html_url: `${GITHUB}/guess-me` },
   { id: 5, name: 'StudentManagementSystem', description: 'Jakarta EE student management system — Admin/Employee roles, grades, GPA, reports.', language: 'Java', html_url: `${GITHUB}/StudentManagementSystem` },
@@ -556,6 +570,7 @@ export default function App() {
               <h1 dir="ltr"><span className="prompt">&gt;_</span> issa</h1>
             </TiltHero>
             <h2 className="side-title" dir="ltr">Laravel · Flutter · React</h2>
+            <p className="avail"><span className="avail-dot" aria-hidden="true" />{t.avail}</p>
             <p className="who-h">{t.whoH}</p>
             <p className="side-sub">{t.heroSub}</p>
             <div className="hero-cta">
@@ -576,6 +591,8 @@ export default function App() {
           <section id="about" className="section">
             <h3 className="sec-head reveal"><span className="sec-num" dir="ltr">01</span>{t.aboutH}</h3>
             <div className="prose reveal">{t.about.map((p, i) => <p key={i}>{p}</p>)}</div>
+            <h4 className="sub-h reveal">{t.servicesH}</h4>
+            <div className="services">{t.services.map(([h,d]) => <article className="service reveal" key={h}><h5>{h}</h5><p>{d}</p></article>)}</div>
           </section>
 
           <section id="skills" className="section">
@@ -590,6 +607,7 @@ export default function App() {
 
           <section id="projects" className="section">
             <h3 className="sec-head reveal"><span className="sec-num" dir="ltr">03</span>{t.featuredH}</h3>
+            <p className="sec-intro reveal">{t.projectsIntro}</p>
             <ul className="project-list">
               {t.featured.map((p, i) => (
                 <li key={p.name} className="reveal">
@@ -597,6 +615,7 @@ export default function App() {
                     <span className="proj-num" aria-hidden="true" dir="ltr">{String(i + 1).padStart(2, '0')}</span>
                     <h4>{p.name}</h4>
                     <p>{p.desc}</p>
+                    {p.outcome && <p className="outcome"><strong>{t.outcome}:</strong> {p.outcome}</p>}
                     <div className="chips">
                       {p.tag.split(' · ').map((x) => <span className="chip" key={x} dir="ltr">{x}</span>)}
                     </div>
@@ -634,6 +653,8 @@ export default function App() {
           <section id="order" className="section">
             <h3 className="sec-head reveal"><span className="sec-num" dir="ltr">04</span>{t.orderH}</h3>
             <p className="prose reveal">{t.orderSub}</p>
+            <h4 className="sub-h reveal">{t.processH}</h4>
+            <ol className="process">{t.process.map(([h,d]) => <li className="reveal" key={h}><strong>{h}</strong><span>{d}</span></li>)}</ol>
             <OrderForm t={t} />
             <div className="card-links reveal">
               <a className="btn wa" href={waLink(t.waHello)} target="_blank" rel="noreferrer"><WaIcon size={20} />{t.waMe}</a>
